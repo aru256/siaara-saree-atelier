@@ -1,38 +1,51 @@
 import React, { useState } from 'react';
 import { useStore } from '../context/StoreContext';
-import { 
-  ArrowLeft, MessageCircle, Phone, Mail, MapPin, Sparkles, 
-  Clock, CheckCircle2, Send, Calendar, ShieldCheck
+import {
+  ArrowLeft, MessageCircle, Phone, Mail, MapPin, Sparkles,
+  CheckCircle2, Calendar, ShieldCheck, Building2
 } from 'lucide-react';
 
 export default function ContactUsPage() {
-  const { navigatePage, showToast } = useStore();
+  const { navigatePage, properties, createInquiry, showToast } = useStore();
 
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
     preferredDate: '',
-    preferredTime: '',
-    celebration: 'Bridal Wedding Ceremony',
+    preferredTime: '04:30 PM (Golden Hour Inspection)',
+    propertyId: properties[0]?.id || '',
     notes: ''
   });
 
-  const [submitted, setSubmitted] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState(null);
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    showToast('Your styling appointment request has been scheduled with our Master Draper.', 'gold');
+    const targetProp = properties.find((p) => p.id === formData.propertyId) || properties[0];
+    const inq = createInquiry({
+      property: targetProp,
+      type: 'siteVisit',
+      customer: {
+        name: formData.name,
+        phone: formData.phone,
+        email: formData.email || 'client@vyaraestates.in'
+      },
+      preferredDate: formData.preferredDate || 'Requested Soon',
+      preferredTime: formData.preferredTime,
+      notes: formData.notes
+    });
+    setSubmittedRef(inq.inquiryId);
+    showToast('Your private property briefing has been confirmed.', 'gold');
   };
 
   return (
     <div className="min-h-screen bg-[#F8F5EE] text-[#58111A] pt-4 pb-24 text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        
-        {/* Breadcrumb Navigation */}
+
+        {/* Breadcrumb */}
         <div className="flex items-center gap-2 py-3 border-b border-[#C59B51]/20 mb-8 text-xs text-[#7C2335]">
-          <button 
+          <button
             onClick={() => navigatePage('home')}
             className="flex items-center gap-1 text-[#58111A] font-bold hover:text-[#C59B51] transition-colors cursor-pointer"
           >
@@ -42,108 +55,88 @@ export default function ContactUsPage() {
           <span className="text-[#C59B51] font-bold">/</span>
           <span className="font-semibold text-[#58111A]">Contact Us</span>
           <span className="text-[#C59B51] font-bold">/</span>
-          <span className="text-[#7C2335]">Styling Concierge & Atelier Visit</span>
+          <span className="text-[#7C2335]">Private Viewing & Regional Offices</span>
         </div>
 
         {/* Hero Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#58111A] text-[#E4C58B] border border-[#C59B51]/30 text-xs font-semibold uppercase tracking-wider mb-3">
             <Sparkles className="w-3.5 h-3.5 text-[#C59B51]" />
-            <span>Personal Silk Concierge</span>
+            <span>Private Client Desk</span>
           </div>
           <h1 className="font-cormorant text-4xl sm:text-6xl text-[#58111A] mb-3">
-            Connect with Our Atelier
+            Connect with Vyara Estates
           </h1>
           <p className="text-xs sm:text-sm text-[#7C2335] font-light leading-relaxed">
-            Whether selecting an heirloom drape for your wedding or commissioning custom zari borders from our Varanasi pit-looms, our master drapers are at your service.
+            Schedule confidential chauffeur inspections, inspect RERA legal dossiers, or connect with our NRI wealth desk across Mumbai, Delhi NCR, and Bengaluru.
           </p>
         </div>
 
-        {/* Top 3 Direct Contact Cards */}
+        {/* Top Contact Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
-          {/* WhatsApp Direct */}
-          <a 
-            href="https://wa.me/919849012345?text=Hello%20कलाKruti%20Concierge,%20I%20would%20like%20assistance%20with%20pure%20silk%20sarees." 
-            target="_blank" 
+          <a
+            href="https://wa.me/919820054321?text=Hello%20Vyara%20Estates,%20I%20would%20like%20to%20arrange%20a%20private%20property%20briefing."
+            target="_blank"
             rel="noopener noreferrer"
             className="p-6 rounded-3xl bg-white border border-[#C59B51]/25 shadow-sm hover:shadow-xl transition-all flex items-start gap-4 group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-[#25D366]/15 text-[#25D366] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <MessageCircle className="w-6 h-6 text-[#25D366]" />
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center shrink-0">
+              <MessageCircle className="w-6 h-6" />
             </div>
             <div>
               <span className="text-[10px] font-bold text-[#7C2335] uppercase tracking-wider block mb-0.5">
-                Instant Chat & Video Call
+                Instant Advisory Line
               </span>
-              <h3 className="font-cinzel text-sm font-bold text-[#58111A] mb-1">
-                WhatsApp Concierge
-              </h3>
+              <h3 className="font-cinzel text-sm font-bold text-[#58111A] mb-1">WhatsApp Private Desk</h3>
               <p className="text-xs text-[#7C2335] leading-relaxed mb-2">
-                Live HD draping preview, real zari closeups, and video consultations.
+                Receive verified stack availability, pricing sheets, and 4K virtual tours.
               </p>
-              <span className="text-xs font-bold text-[#25D366] flex items-center gap-1 group-hover:underline">
-                <span>Start Chat Now</span>
-                <span className="text-sm">→</span>
-              </span>
+              <span className="text-xs font-bold text-emerald-700 group-hover:underline">Start Chat →</span>
             </div>
           </a>
 
-          {/* Phone Call */}
-          <a 
-            href="tel:+919849012345"
+          <a
+            href="tel:+919820054321"
             className="p-6 rounded-3xl bg-white border border-[#C59B51]/25 shadow-sm hover:shadow-xl transition-all flex items-start gap-4 group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-[#58111A] text-[#E4C58B] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-              <Phone className="w-6 h-6 text-[#E4C58B]" />
+            <div className="w-12 h-12 rounded-2xl bg-[#58111A] text-[#E4C58B] flex items-center justify-center shrink-0">
+              <Phone className="w-6 h-6" />
             </div>
             <div>
               <span className="text-[10px] font-bold text-[#7C2335] uppercase tracking-wider block mb-0.5">
-                Direct Line
+                Direct Advisory Board
               </span>
-              <h3 className="font-cinzel text-sm font-bold text-[#58111A] mb-1">
-                Atelier Helpline
-              </h3>
+              <h3 className="font-cinzel text-sm font-bold text-[#58111A] mb-1">+91 98200 54321</h3>
               <p className="text-xs text-[#7C2335] leading-relaxed mb-2">
-                +91 98490 12345 <br />
-                Mon – Sat: 10:00 AM – 8:00 PM IST
+                Monday – Sunday · 9:30 AM – 8:30 PM IST
               </p>
-              <span className="text-xs font-bold text-[#58111A] flex items-center gap-1 group-hover:underline">
-                <span>Call Concierge</span>
-                <span className="text-sm">→</span>
-              </span>
+              <span className="text-xs font-bold text-[#58111A] group-hover:underline">Call Direct →</span>
             </div>
           </a>
 
-          {/* Email */}
-          <a 
-            href="mailto:concierge@klakruti.com"
+          <a
+            href="mailto:concierge@vyaraestates.in"
             className="p-6 rounded-3xl bg-white border border-[#C59B51]/25 shadow-sm hover:shadow-xl transition-all flex items-start gap-4 group"
           >
-            <div className="w-12 h-12 rounded-2xl bg-[#FAF7F2] border border-[#C59B51]/40 text-[#58111A] flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 rounded-2xl bg-[#FAF7F2] border border-[#C59B51]/40 text-[#58111A] flex items-center justify-center shrink-0">
               <Mail className="w-6 h-6 text-[#C59B51]" />
             </div>
             <div>
               <span className="text-[10px] font-bold text-[#7C2335] uppercase tracking-wider block mb-0.5">
-                Bridal & Custom Orders
+                Mandates & Family Offices
               </span>
-              <h3 className="font-cinzel text-sm font-bold text-[#58111A] mb-1">
-                concierge@klakruti.com
-              </h3>
+              <h3 className="font-cinzel text-sm font-bold text-[#58111A] mb-1">concierge@vyaraestates.in</h3>
               <p className="text-xs text-[#7C2335] leading-relaxed mb-2">
-                Replies within 4 hours with high-res catalogs and customized weaves.
+                NRI structuring, institutional mandates & legal queries within 4 hours.
               </p>
-              <span className="text-xs font-bold text-[#58111A] flex items-center gap-1 group-hover:underline">
-                <span>Send Email</span>
-                <span className="text-sm">→</span>
-              </span>
+              <span className="text-xs font-bold text-[#58111A] group-hover:underline">Email Advisory →</span>
             </div>
           </a>
         </div>
 
-        {/* Form & Studio Locations 2-Column Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 mb-20 items-start">
-          
-          {/* Left Column: Video Styling Appointment Form */}
+        {/* Form + Regional Headquarters */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          {/* Booking Form */}
           <div className="lg:col-span-7 p-8 sm:p-10 rounded-3xl bg-white border border-[#C59B51]/25 shadow-sm">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-xl bg-[#58111A] text-[#E4C58B] flex items-center justify-center shadow-md">
@@ -151,222 +144,155 @@ export default function ContactUsPage() {
               </div>
               <div>
                 <h2 className="font-cormorant text-2xl sm:text-3xl font-bold text-[#58111A]">
-                  Book a 1-on-1 Video Styling Session
+                  Book a Private Viewing or Portfolio Briefing
                 </h2>
                 <p className="text-xs text-[#7C2335]">
-                  Experience a private digital drape walkthrough with our senior sari curator.
+                  Arranged with senior advisors and RERA technical documentation.
                 </p>
               </div>
             </div>
 
-            {submitted ? (
+            {submittedRef ? (
               <div className="p-8 rounded-2xl bg-[#FAF7F2] border border-[#C59B51]/40 text-center space-y-4">
                 <div className="w-14 h-14 rounded-full bg-[#58111A] text-[#E4C58B] mx-auto flex items-center justify-center shadow-md">
                   <CheckCircle2 className="w-8 h-8 text-[#E4C58B]" />
                 </div>
                 <h3 className="font-cinzel text-lg font-bold text-[#58111A]">
-                  Appointment Request Confirmed
+                  Viewing Mandate #{submittedRef} Scheduled
                 </h3>
-                <p className="text-xs text-[#7C2335] max-w-md mx-auto leading-relaxed">
-                  Thank you, <strong>{formData.name || 'Valued Customer'}</strong>. Our head stylist will connect with you on WhatsApp/Phone ({formData.phone}) before your scheduled session.
+                <p className="text-xs text-[#7C2335] max-w-md mx-auto">
+                  Our Senior Advisor will coordinate chauffeur itinerary with <strong>{formData.phone}</strong>.
                 </p>
-                <button 
-                  onClick={() => setSubmitted(false)}
-                  className="btn-luxury-primary !py-2.5 !px-6 !text-xs cursor-pointer"
-                >
-                  Book Another Session
-                </button>
+                <div className="flex justify-center gap-3">
+                  <button
+                    onClick={() => navigatePage('inquiries')}
+                    className="btn-luxury-primary !py-2.5 !px-6 !text-xs cursor-pointer"
+                  >
+                    View My Inquiries
+                  </button>
+                  <button
+                    onClick={() => setSubmittedRef(null)}
+                    className="px-4 py-2 rounded-full border border-[#C59B51]/40 text-xs font-semibold cursor-pointer"
+                  >
+                    New Request
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[10px] font-bold text-[#58111A] uppercase tracking-wider mb-1">
-                      Full Name *
-                    </label>
-                    <input 
-                      type="text" 
+                    <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">Full Name *</label>
+                    <input
+                      type="text"
                       required
-                      placeholder="e.g. Radhika Sharma"
+                      placeholder="e.g. Vikramaditya Kapoor"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#C59B51]/40 text-xs text-[#58111A] bg-[#FAF7F2] focus:outline-none focus:border-[#58111A]"
+                      className="w-full !px-3.5 !py-2.5 rounded-xl border border-[#C59B51]/40 text-xs bg-[#FAF7F2]"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-[10px] font-bold text-[#58111A] uppercase tracking-wider mb-1">
-                      Phone Number (WhatsApp) *
-                    </label>
-                    <input 
-                      type="tel" 
+                    <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">Phone / WhatsApp *</label>
+                    <input
+                      type="tel"
                       required
-                      placeholder="e.g. +91 98490 12345"
+                      placeholder="+91 98200 54321"
                       value={formData.phone}
                       onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#C59B51]/40 text-xs text-[#58111A] bg-[#FAF7F2] focus:outline-none focus:border-[#58111A]"
+                      className="w-full !px-3.5 !py-2.5 rounded-xl border border-[#C59B51]/40 text-xs bg-[#FAF7F2]"
                     />
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-[10px] font-bold text-[#58111A] uppercase tracking-wider mb-1">
-                      Email Address
-                    </label>
-                    <input 
-                      type="email" 
-                      placeholder="name@example.com"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#C59B51]/40 text-xs text-[#58111A] bg-[#FAF7F2] focus:outline-none focus:border-[#58111A]"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] font-bold text-[#58111A] uppercase tracking-wider mb-1">
-                      Celebration Occasion
-                    </label>
-                    <select
-                      value={formData.celebration}
-                      onChange={(e) => setFormData({ ...formData, celebration: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#C59B51]/40 text-xs text-[#58111A] bg-[#FAF7F2] focus:outline-none focus:border-[#58111A]"
-                    >
-                      <option>Bridal Wedding Ceremony</option>
-                      <option>Reception & Sangeet Evening</option>
-                      <option>Festive Diwali / Puja Heirloom</option>
-                      <option>Trousseau Collection Curation</option>
-                      <option>Mother of the Bride / Groom</option>
-                    </select>
-                  </div>
+                <div>
+                  <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">Property of Interest</label>
+                  <select
+                    value={formData.propertyId}
+                    onChange={(e) => setFormData({ ...formData, propertyId: e.target.value })}
+                    className="w-full !px-3.5 !py-2.5 rounded-xl border border-[#C59B51]/40 text-xs bg-[#FAF7F2]"
+                  >
+                    {properties.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.title} ({p.location.city})
+                      </option>
+                    ))}
+                  </select>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-[10px] font-bold text-[#58111A] uppercase tracking-wider mb-1">
-                      Preferred Date
-                    </label>
-                    <input 
-                      type="date" 
+                    <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">Preferred Date</label>
+                    <input
+                      type="date"
                       value={formData.preferredDate}
                       onChange={(e) => setFormData({ ...formData, preferredDate: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#C59B51]/40 text-xs text-[#58111A] bg-[#FAF7F2] focus:outline-none focus:border-[#58111A]"
+                      className="w-full !px-3.5 !py-2.5 rounded-xl border border-[#C59B51]/40 text-xs bg-[#FAF7F2]"
                     />
                   </div>
-
                   <div>
-                    <label className="block text-[10px] font-bold text-[#58111A] uppercase tracking-wider mb-1">
-                      Preferred Time Slot
-                    </label>
+                    <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">Inspection Window</label>
                     <select
                       value={formData.preferredTime}
                       onChange={(e) => setFormData({ ...formData, preferredTime: e.target.value })}
-                      className="w-full px-3.5 py-2.5 rounded-xl border border-[#C59B51]/40 text-xs text-[#58111A] bg-[#FAF7F2] focus:outline-none focus:border-[#58111A]"
+                      className="w-full !px-3.5 !py-2.5 rounded-xl border border-[#C59B51]/40 text-xs bg-[#FAF7F2]"
                     >
-                      <option value="">Select Time Slot</option>
-                      <option>11:00 AM – 12:00 PM IST</option>
-                      <option>02:00 PM – 03:00 PM IST</option>
-                      <option>04:30 PM – 05:30 PM IST</option>
-                      <option>07:00 PM – 08:00 PM IST</option>
+                      <option>10:30 AM (Morning Light)</option>
+                      <option>04:30 PM (Golden Hour Inspection)</option>
+                      <option>06:30 PM (Live NRI Zoom / Video Tour)</option>
                     </select>
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[10px] font-bold text-[#58111A] uppercase tracking-wider mb-1">
-                    Specific Weave / Color Preferences (Optional)
-                  </label>
-                  <textarea 
+                  <label className="block text-[10px] font-bold uppercase tracking-wider mb-1">Advisory Requirements</label>
+                  <textarea
                     rows={3}
-                    placeholder="e.g. Looking for pure tissue gold saree or royal red Kadwa Banarasi for winter wedding..."
+                    placeholder="Preferred stack elevation, Vastu requirements, or lease/purchase criteria..."
                     value={formData.notes}
                     onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                    className="w-full px-3.5 py-2.5 rounded-xl border border-[#C59B51]/40 text-xs text-[#58111A] bg-[#FAF7F2] focus:outline-none focus:border-[#58111A]"
+                    className="w-full !px-3.5 !py-2.5 rounded-xl border border-[#C59B51]/40 text-xs bg-[#FAF7F2]"
                   />
                 </div>
 
-                <button 
-                  type="submit"
-                  className="btn-luxury-primary w-full !py-3 !text-xs shadow-lg mt-2 cursor-pointer"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>Confirm Styling Appointment</span>
+                <button type="submit" className="btn-luxury-primary w-full !py-3 !text-xs cursor-pointer shadow-lg">
+                  Confirm Private Briefing Request
                 </button>
               </form>
             )}
           </div>
 
-          {/* Right Column: Physical Atelier Studios */}
-          <div className="lg:col-span-5 space-y-6">
-            <div className="p-8 rounded-3xl bg-white border border-[#C59B51]/25 shadow-sm space-y-6">
-              <div className="border-b border-[#C59B51]/20 pb-4">
-                <span className="text-[10px] font-bold text-[#7C2335] uppercase tracking-wider block mb-1">
-                  Private Studio Visits
-                </span>
-                <h3 className="font-cormorant text-2xl font-bold text-[#58111A]">
-                  Our Flagship Ateliers
-                </h3>
-                <p className="text-xs text-[#7C2335] leading-relaxed">
-                  Visit by prior appointment for bespoke bridal drapes and custom pit-loom weaving.
-                </p>
-              </div>
-
-              {/* Varanasi */}
-              <div className="space-y-1 text-xs">
-                <div className="flex items-center gap-2 font-bold text-[#58111A]">
-                  <MapPin className="w-4 h-4 text-[#C59B51]" />
-                  <span>Varanasi Loom Heritage Quarter</span>
+          {/* Regional Private Lounges */}
+          <div className="lg:col-span-5 space-y-5">
+            {[
+              {
+                city: 'Mumbai Headquarters',
+                addr: 'Suite 1402, Maker Maxity, Bandra-Kurla Complex (BKC), Mumbai 400051',
+                desc: 'South Mumbai & Alibaug Coastal Estates Desk.'
+              },
+              {
+                city: 'Delhi NCR Salon',
+                addr: 'Level 8, DLF Two Horizon Center, Golf Course Road, Gurugram 122002',
+                desc: 'Lutyens Bungalows, Golf Course Road & Farmhouse Desk.'
+              },
+              {
+                city: 'Bengaluru & South Desk',
+                addr: 'Level 4, UB City Concorde Tower, Vittal Mallya Road, Bengaluru 560001',
+                desc: 'Sky Villas, Hyderabad Jubilee Hills & Goa Boutique Desk.'
+              }
+            ].map((hq) => (
+              <div key={hq.city} className="p-6 rounded-3xl bg-white border border-[#C59B51]/25 shadow-sm">
+                <div className="flex items-center gap-2 text-[#C59B51] text-xs font-bold uppercase tracking-wider mb-1">
+                  <MapPin className="w-4 h-4" />
+                  <span>{hq.city}</span>
                 </div>
-                <p className="text-[#7C2335] pl-6 font-light">
-                  Plot 14, Bunkar Colony, Madanpura Road, Varanasi, UP 221001
-                </p>
-                <p className="text-[11px] text-[#C59B51] pl-6 font-semibold">
-                  Open Mon–Sat · Pit-Loom Weaving Demonstrations Available
-                </p>
+                <p className="text-xs font-semibold text-[#58111A] mb-1">{hq.addr}</p>
+                <p className="text-[11px] text-[#7C2335]">{hq.desc}</p>
               </div>
-
-              {/* Mumbai */}
-              <div className="space-y-1 text-xs">
-                <div className="flex items-center gap-2 font-bold text-[#58111A]">
-                  <MapPin className="w-4 h-4 text-[#C59B51]" />
-                  <span>Mumbai VIP Bridal Lounge</span>
-                </div>
-                <p className="text-[#7C2335] pl-6 font-light">
-                  Suite 4B, Altamount Heritage, Cumballa Hill, Mumbai 400026
-                </p>
-                <p className="text-[11px] text-[#C59B51] pl-6 font-semibold">
-                  By Exclusive Appointment Only
-                </p>
-              </div>
-
-              {/* Delhi */}
-              <div className="space-y-1 text-xs">
-                <div className="flex items-center gap-2 font-bold text-[#58111A]">
-                  <MapPin className="w-4 h-4 text-[#C59B51]" />
-                  <span>New Delhi Couture Atelier</span>
-                </div>
-                <p className="text-[#7C2335] pl-6 font-light">
-                  Kala Mandir, Mehrauli Heritage Complex, New Delhi 110030
-                </p>
-                <p className="text-[11px] text-[#C59B51] pl-6 font-semibold">
-                  Bridal Styling & Custom Blouse Measurements
-                </p>
-              </div>
-
-              {/* Silk Mark Assurance */}
-              <div className="pt-4 border-t border-[#C59B51]/20 flex items-center gap-3 bg-[#FAF7F2] p-4 rounded-2xl">
-                <ShieldCheck className="w-5 h-5 text-[#C59B51] shrink-0" />
-                <span className="text-[11px] text-[#58111A] font-semibold">
-                  All appointments include complimentary Silk Mark purity verification testing on-site.
-                </span>
-              </div>
-            </div>
+            ))}
           </div>
-
         </div>
-
       </div>
     </div>
   );
 }
-

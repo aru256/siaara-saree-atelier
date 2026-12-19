@@ -1,24 +1,25 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
-import { ShieldCheck, ArrowUp } from 'lucide-react';
+import { ShieldCheck, ArrowUp, Building2 } from 'lucide-react';
 
 export default function Footer() {
-  const { navigatePage, setSelectedCollection, currentView } = useStore();
+  const { navigatePage, setSelectedPropertyType, setSelectedCity, currentView } = useStore();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  const handleCollectionClick = (collectionId) => {
-    setSelectedCollection(collectionId);
+  const handlePropertyFilter = (typeKey, cityKey = 'all') => {
+    setSelectedPropertyType(typeKey);
+    setSelectedCity(cityKey);
     if (currentView !== 'home') {
       navigatePage('home');
       setTimeout(() => {
-        const el = document.getElementById('shop');
+        const el = document.getElementById('properties');
         if (el) el.scrollIntoView({ behavior: 'smooth' });
-      }, 200);
+      }, 220);
     } else {
-      const el = document.getElementById('shop');
+      const el = document.getElementById('properties');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
   };
@@ -26,141 +27,142 @@ export default function Footer() {
   return (
     <footer className="bg-[#2B070D] text-[#FAF7F2] pt-16 pb-12 border-t border-[#C59B51]/30 text-left">
       <div className="max-w-7xl mx-auto px-4 sm:px-8">
-        
+
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-[#C59B51]/20">
-          
+
           {/* Brand Info */}
           <div className="lg:col-span-4 space-y-4">
-            <div className="flex items-center gap-3.5 cursor-pointer" onClick={() => navigatePage('home')}>
-              {/* Independent Floating Lotus Emblem */}
-              <div className="flex items-center justify-center shrink-0">
-                <img 
-                  src="assets/brand-lotus-gold.png" 
-                  alt="कला KRUTI by Vyara" 
-                  className="w-12 h-12 sm:w-14 sm:h-14 object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)]"
-                />
+            <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigatePage('home')}>
+              <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#C59B51] via-[#E4C58B] to-[#9E7428] p-[1.5px] shrink-0">
+                <div className="w-full h-full bg-[#2B070D] rounded-[10px] flex items-center justify-center">
+                  <Building2 className="w-6 h-6 text-[#E4C58B]" />
+                </div>
               </div>
               <div className="flex flex-col text-left justify-center">
-                <img 
-                  src="assets/klakruti-by-vyara-light.png" 
-                  alt="कलाKruti BY VYARA" 
-                  className="h-9 sm:h-11 w-auto object-contain filter drop-shadow-[0_1px_3px_rgba(0,0,0,0.5)]"
-                />
-                <span className="font-italiana italic text-[11px] text-[#E4C58B]/90 tracking-wide mt-1">
-                  Threads of Culture, Beads of Joy
+                <span className="font-cinzel text-lg font-bold tracking-[0.14em] text-white">
+                  VYARA ESTATES
+                </span>
+                <span className="font-copperplate text-[10px] tracking-[0.22em] text-[#E4C58B] uppercase">
+                  Private Luxury Realty
                 </span>
               </div>
             </div>
 
             <p className="text-xs text-[#FAF7F2]/75 leading-relaxed font-light">
-              A sacred preservation of authentic Indian handlooms. Hand-knotted on traditional wooden pit-looms in Varanasi, Kanchipuram, and Chanderi with certified 100% pure silk and tested 24K real gold zari.
+              India’s bespoke real estate advisory for sea-facing penthouses, heritage villas, golf residences, coastal retreats, and RERA-audited institutional mandates.
             </p>
 
             <div className="flex items-center gap-2 pt-1 text-[11px] text-[#E4C58B]">
               <ShieldCheck className="w-4 h-4 text-[#C59B51]" />
-              <span>Silk Mark Certified · GI-Tagged Handlooms</span>
+              <span>36-Point Title Audited · RERA Compliant Mandates</span>
             </div>
           </div>
 
-          {/* Signature Weaves */}
+          {/* Property Classes */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="font-cinzel text-xs font-bold text-[#E4C58B] uppercase tracking-wider">
-              Signature Weaves
+              Asset Portfolios
             </h4>
             <ul className="space-y-2 text-xs text-[#FAF7F2]/75">
               <li>
-                <button 
-                  onClick={() => handleCollectionClick('tissue-silk')} 
+                <button
+                  onClick={() => handlePropertyFilter('penthouse')}
                   className="hover:text-[#E4C58B] transition-colors cursor-pointer text-left"
                 >
-                  Tissue Silk Sarees
+                  Sky Penthouses & Duplexes
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => handleCollectionClick('banarasi-silk')} 
+                <button
+                  onClick={() => handlePropertyFilter('villa')}
                   className="hover:text-[#E4C58B] transition-colors cursor-pointer text-left"
                 >
-                  Banarasi Katan Brocades
+                  Signature Courtyard Villas
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => handleCollectionClick('malai-silk')} 
+                <button
+                  onClick={() => handlePropertyFilter('farmhouse')}
                   className="hover:text-[#E4C58B] transition-colors cursor-pointer text-left"
                 >
-                  Malai Butter Silk Drapes
+                  Alibaug & Goa Farmhouses
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => handleCollectionClick('all')} 
+                <button
+                  onClick={() => handlePropertyFilter('land')}
                   className="hover:text-[#E4C58B] transition-colors cursor-pointer text-left"
                 >
-                  All Handloom Drapes
+                  Lutyens & Prime Land Parcels
                 </button>
               </li>
             </ul>
           </div>
 
-          {/* Concierge & Assistance */}
+          {/* Client Advisory */}
           <div className="lg:col-span-2 space-y-3">
             <h4 className="font-cinzel text-xs font-bold text-[#E4C58B] uppercase tracking-wider">
-              Client Concierge
+              Private Client Desk
             </h4>
             <ul className="space-y-2 text-xs text-[#FAF7F2]/75">
               <li>
-                <button 
-                  onClick={() => navigatePage('orders')} 
+                <button
+                  onClick={() => navigatePage('inquiries')}
                   className="hover:text-[#E4C58B] transition-colors cursor-pointer text-left"
                 >
-                  Track Order / My Orders
+                  My Inquiries & Site Visits
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => navigatePage('about')} 
+                <button
+                  onClick={() => navigatePage('about')}
                   className="hover:text-[#E4C58B] transition-colors cursor-pointer text-left"
                 >
-                  About Our Heritage
+                  About Vyara Advisory
                 </button>
               </li>
               <li>
-                <button 
-                  onClick={() => navigatePage('contact')} 
+                <button
+                  onClick={() => navigatePage('contact')}
                   className="hover:text-[#E4C58B] transition-colors cursor-pointer text-left"
                 >
-                  Contact & Styling Concierge
+                  Book Private Tour
                 </button>
               </li>
               <li>
-                <a 
-                  href="admin.html" 
-                  className="hover:text-[#E4C58B] transition-colors inline-block"
+                <button
+                  onClick={() => handlePropertyFilter('all', 'Mumbai')}
+                  className="hover:text-[#E4C58B] transition-colors cursor-pointer text-left"
                 >
-                  Executive Admin Portal
-                </a>
+                  Mumbai Trophy Collection
+                </button>
               </li>
             </ul>
           </div>
 
-          {/* Newsletter Signup */}
+          {/* Private Off-Market Alerts */}
           <div className="lg:col-span-3 space-y-3">
             <h4 className="font-cinzel text-xs font-bold text-[#E4C58B] uppercase tracking-wider">
-              Privileged Previews
+              Off-Market Dispatch
             </h4>
             <p className="text-xs text-[#FAF7F2]/75 leading-relaxed">
-              Receive private invitations to new loom launches and seasonal trousseau editions.
+              Receive encrypted alerts when rare Worli, Jor Bagh, or Camellias pocket listings come to market.
             </p>
-            <form onSubmit={(e) => { e.preventDefault(); alert('Subscribed to private previews!'); }} className="flex gap-2 pt-1">
-              <input 
-                type="email" 
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert('Registered for private off-market portfolio alerts.');
+              }}
+              className="flex gap-2 pt-1"
+            >
+              <input
+                type="email"
                 required
                 placeholder="Enter email address"
-                className="flex-1 px-4 py-2 rounded-full bg-white/10 border border-[#C59B51]/40 text-xs text-white placeholder-white/50 focus:outline-none"
+                className="flex-1 !px-4 !py-2 rounded-full bg-white text-xs text-[#2B070D] border border-[#C59B51]/50 focus:outline-none"
               />
-              <button 
+              <button
                 type="submit"
                 className="px-4 py-2 rounded-full bg-[#58111A] text-[#E4C58B] border border-[#C59B51]/40 text-xs font-bold uppercase hover:bg-[#C59B51] hover:text-[#2B070D] transition-colors cursor-pointer"
               >
@@ -173,19 +175,16 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF7F2]/60">
-          <p>© 2026 कला KRUTI by Vyara. Threads of culture, Beads of joy. All Rights Reserved.</p>
-          
-          <div className="flex items-center gap-4">
-            <button 
-              onClick={scrollToTop}
-              className="flex items-center gap-1 hover:text-[#E4C58B] transition-colors cursor-pointer"
-            >
-              <span>Back to Top</span>
-              <ArrowUp className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
+          <p>© 2026 Vyara Estates Private Advisory. All Rights Reserved. RERA Audited Luxury Realty.</p>
 
+          <button
+            onClick={scrollToTop}
+            className="flex items-center gap-1 hover:text-[#E4C58B] transition-colors cursor-pointer"
+          >
+            <span>Back to Top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
+        </div>
       </div>
     </footer>
   );
