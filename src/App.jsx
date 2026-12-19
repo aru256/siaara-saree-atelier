@@ -20,6 +20,10 @@ import ProductModal from './components/ProductModal';
 import CheckoutModal from './components/CheckoutModal';
 import AuthModal from './components/AuthModal';
 import Toast from './components/Toast';
+// Real Estate Components
+import PropertyCatalog from './components/real-estate/PropertyCatalog';
+import PropertyDetailPage from './components/real-estate/PropertyDetailPage';
+import MyInquiriesPage from './components/real-estate/MyInquiriesPage';
 
 function AppContent() {
   const { currentView, pageTransition } = useStore();
@@ -33,16 +37,24 @@ function AppContent() {
       {/* Global Luxury Navbar */}
       <Navbar />
 
-      {/* Dynamic Content: Dedicated Pages (Product, About Us, Contact Us, My Orders) OR Home Catalog with Pure Silk Fade */}
+      {/* Dynamic Content: Dedicated Pages OR Home Catalog with Pure Silk Fade */}
       <main className={`flex-1 transition-opacity duration-200 ease-out ${
         pageTransition === 'exiting' 
           ? 'opacity-0 pointer-events-none' 
           : 'opacity-100 pointer-events-auto'
       }`}>
+        {/* Saree/E-commerce Views */}
         {currentView === 'product' && <ProductDetailPage />}
         {currentView === 'about' && <AboutUsPage />}
         {currentView === 'contact' && <ContactUsPage />}
         {currentView === 'orders' && <MyOrdersPage />}
+        
+        {/* Real Estate Views */}
+        {currentView === 'properties' && <PropertyCatalog />}
+        {currentView === 'property' && <PropertyDetailPage />}
+        {currentView === 'inquiries' && <MyInquiriesPage />}
+        
+        {/* Home Catalog */}
         {currentView === 'home' && (
           <>
             <Hero />
