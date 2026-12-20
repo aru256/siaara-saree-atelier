@@ -3,19 +3,14 @@ import { REAL_ESTATE_HERO_SLIDES } from '../data/properties';
 import { useStore } from '../context/StoreContext';
 import {
   Sparkles, ArrowRight, Calendar, ChevronLeft, ChevronRight,
-  Search, MapPin, Building2
+  Search, MapPin, Building2, ChevronsDown
 } from 'lucide-react';
 
 export default function Hero() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [heroCity, setHeroCity] = useState('all');
   const [heroType, setHeroType] = useState('all');
-  const {
-    openPropertyPage,
-    setSelectedCity,
-    setSelectedPropertyType,
-    navigatePage
-  } = useStore();
+  const { openPropertyPage, setSelectedCity, setSelectedPropertyType, navigatePage } = useStore();
 
   const touchStartXRef = useRef(0);
   const isHoveredRef = useRef(false);
@@ -25,7 +20,7 @@ export default function Hero() {
       if (!isHoveredRef.current) {
         setCurrentSlide((prev) => (prev + 1) % REAL_ESTATE_HERO_SLIDES.length);
       }
-    }, 5500);
+    }, 5800);
     return () => clearInterval(timer);
   }, []);
 
@@ -60,17 +55,13 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[540px] sm:min-h-[600px] lg:min-h-[640px] w-full overflow-hidden bg-[#2B070D] flex flex-col justify-between"
-      onMouseEnter={() => {
-        isHoveredRef.current = true;
-      }}
-      onMouseLeave={() => {
-        isHoveredRef.current = false;
-      }}
+      className="relative min-h-[84vh] lg:min-h-[88vh] w-full overflow-hidden bg-[#090807] flex flex-col justify-between"
+      onMouseEnter={() => { isHoveredRef.current = true; }}
+      onMouseLeave={() => { isHoveredRef.current = false; }}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
-      {/* Background Architectural Slideshow */}
+      {/* Full-Bleed Architectural Slideshow with Cinematic Ken Burns Motion */}
       <div className="absolute inset-0 w-full h-full overflow-hidden z-0">
         {REAL_ESTATE_HERO_SLIDES.map((slide, index) => {
           const isActive = index === currentSlide;
@@ -84,7 +75,9 @@ export default function Hero() {
               <img
                 src={slide.image}
                 alt={slide.title}
-                className="w-full h-full object-cover object-center filter brightness-[0.82] contrast-[1.04]"
+                className={`w-full h-full object-cover object-center filter brightness-[0.82] contrast-[1.06] ${
+                  isActive ? 'animate-ken-burns' : ''
+                }`}
                 loading={index === 0 ? 'eager' : 'lazy'}
               />
             </div>
@@ -92,14 +85,15 @@ export default function Hero() {
         })}
       </div>
 
-      {/* Architectural Scrims for Rich Contrast */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#2B070D]/92 via-[#2B070D]/60 to-transparent pointer-events-none z-[3]" />
-      <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-[#2B070D]/95 via-[#2B070D]/55 to-transparent pointer-events-none z-[3]" />
+      {/* Multi-Layer Atmospheric Architectural Scrims */}
+      <div className="absolute inset-0 bg-gradient-to-r from-[#090807]/90 via-[#090807]/48 to-[#090807]/15 pointer-events-none z-[3]" />
+      <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-[#090807] via-[#090807]/60 to-transparent pointer-events-none z-[3]" />
+      <div className="absolute inset-0 arch-grid-overlay opacity-40 pointer-events-none z-[3]" />
 
-      {/* Left / Right Slide Arrows */}
+      {/* Slide Controls */}
       <button
         onClick={prevSlide}
-        className="hidden sm:flex absolute left-4 lg:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2B070D]/75 hover:bg-[#58111A] text-[#E4C58B] hover:text-white border border-[#C59B51]/50 backdrop-blur-md items-center justify-center transition-all z-20 shadow-2xl cursor-pointer"
+        className="hidden sm:flex absolute left-5 lg:left-7 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#120E0B]/70 hover:bg-[#D4AF6A] text-[#F2DB9F] hover:text-[#090807] border border-[#D4AF6A]/45 backdrop-blur-xl items-center justify-center transition-all z-20 shadow-2xl cursor-pointer"
         aria-label="Previous Residence"
       >
         <ChevronLeft className="w-5 h-5" />
@@ -107,39 +101,38 @@ export default function Hero() {
 
       <button
         onClick={nextSlide}
-        className="hidden sm:flex absolute right-4 lg:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-[#2B070D]/75 hover:bg-[#58111A] text-[#E4C58B] hover:text-white border border-[#C59B51]/50 backdrop-blur-md items-center justify-center transition-all z-20 shadow-2xl cursor-pointer"
+        className="hidden sm:flex absolute right-5 lg:right-7 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-[#120E0B]/70 hover:bg-[#D4AF6A] text-[#F2DB9F] hover:text-[#090807] border border-[#D4AF6A]/45 backdrop-blur-xl items-center justify-center transition-all z-20 shadow-2xl cursor-pointer"
         aria-label="Next Residence"
       >
         <ChevronRight className="w-5 h-5" />
       </button>
 
-      {/* Main Content Container */}
-      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 lg:px-12 py-10 sm:py-14 flex-1 flex flex-col justify-between gap-8 text-left">
-        {/* Top/Middle Hero Headline + Featured Slide CTA */}
-        <div className="max-w-2xl space-y-4 my-auto">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#FAF7F2]/15 backdrop-blur-md text-[#E4C58B] border border-[#C59B51]/45 text-[10px] sm:text-xs font-semibold uppercase tracking-wider shadow-md">
-            <Sparkles className="w-3.5 h-3.5 text-[#C59B51]" />
+      {/* Main Content */}
+      <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-8 lg:px-14 py-14 sm:py-20 flex-1 flex flex-col justify-between gap-10 text-left">
+        <div className="max-w-3xl space-y-5 my-auto animate-fade-up">
+          {/* Live Featured Residence Chip */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#14100C]/75 backdrop-blur-xl text-[#F2DB9F] border border-[#D4AF6A]/50 text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] shadow-lg">
+            <Sparkles className="w-3.5 h-3.5 text-[#D4AF6A]" />
             <span>
               {currentSlideData.badge} · {currentSlideData.priceDisplay}
             </span>
           </div>
 
-          <h1 className="font-cormorant text-4xl sm:text-5xl lg:text-6xl font-normal tracking-tight text-[#FAF7F2] leading-[1.05] drop-shadow-md">
-            Private Luxury Living, <br />
-            <span className="font-italiana italic text-gold-gradient font-normal">
+          <h1 className="font-cormorant text-5xl sm:text-6xl lg:text-7xl font-normal tracking-tight text-[#F6F1E7] leading-[1.02] drop-shadow-[0_6px_30px_rgba(0,0,0,0.85)]">
+            Private Trophy Estates, <br />
+            <span className="font-italiana italic text-gold-shimmer font-normal">
               Architectural Permanence.
             </span>
           </h1>
 
-          <p className="font-sans text-[#FAF7F2]/90 text-xs sm:text-sm leading-relaxed max-w-xl drop-shadow-sm">
-            Acquiring rare trophy residences across <strong>Mumbai</strong>, <strong>Delhi NCR</strong>,{' '}
-            <strong>Bengaluru</strong>, <strong>Hyderabad</strong>, and <strong>Goa</strong>. RERA-audited titles with bespoke NRI & family office advisory.
+          <p className="font-sans text-[#DFD6C7] text-xs sm:text-sm lg:text-base leading-relaxed max-w-xl font-light drop-shadow">
+            Confidential acquisition of sea-facing penthouses, golf-course condominiums, and coastal acreage across <strong>Mumbai</strong>, <strong>Delhi NCR</strong>, <strong>Bengaluru</strong>, <strong>Hyderabad</strong>, and <strong>Goa</strong>.
           </p>
 
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3.5 pt-2">
             <button
               onClick={() => openPropertyPage(currentSlideData.propertyId)}
-              className="px-5 sm:px-6 py-2.5 rounded-full bg-gradient-to-r from-[#C59B51] via-[#ECCF96] to-[#C59B51] hover:brightness-110 text-[#2B070D] font-bold text-xs uppercase tracking-wider shadow-2xl flex items-center gap-2 hover:scale-105 transition-all cursor-pointer"
+              className="btn-luxury-primary !py-3 !px-7 !text-xs shadow-2xl"
             >
               <span>Inspect {currentSlideData.title}</span>
               <ArrowRight className="w-4 h-4" />
@@ -147,31 +140,46 @@ export default function Hero() {
 
             <button
               onClick={() => navigatePage('contact')}
-              className="px-5 py-2.5 rounded-full bg-[#FAF7F2]/10 hover:bg-[#FAF7F2]/20 text-[#FAF7F2] border border-[#C59B51]/45 backdrop-blur-md font-semibold text-xs tracking-wider flex items-center gap-2 transition-all cursor-pointer"
+              className="btn-luxury-outline !py-3 !px-6 !text-xs"
             >
-              <Calendar className="w-4 h-4 text-[#C59B51]" />
-              <span>Book Private Viewing</span>
+              <Calendar className="w-4 h-4 text-[#D4AF6A]" />
+              <span>Schedule Private Viewing</span>
             </button>
+          </div>
+
+          {/* Sovereign Metrics Bar */}
+          <div className="grid grid-cols-3 gap-4 sm:gap-8 max-w-md pt-6 border-t border-[#D4AF6A]/25">
+            <div>
+              <span className="font-cormorant text-2xl sm:text-3xl font-bold text-[#F2DB9F] block leading-none">₹18K Cr+</span>
+              <span className="text-[10px] text-[#B9AE9C] uppercase tracking-widest mt-1 block">Mandate Volume</span>
+            </div>
+            <div>
+              <span className="font-cormorant text-2xl sm:text-3xl font-bold text-[#F2DB9F] block leading-none">36-Pt</span>
+              <span className="text-[10px] text-[#B9AE9C] uppercase tracking-widest mt-1 block">RERA Legal Audit</span>
+            </div>
+            <div>
+              <span className="font-cormorant text-2xl sm:text-3xl font-bold text-[#F2DB9F] block leading-none">8 Hubs</span>
+              <span className="text-[10px] text-[#B9AE9C] uppercase tracking-widest mt-1 block">Luxury Corridors</span>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Integrated Quick Residence Finder + Slide Controls */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 pt-2">
-          {/* Interactive Quick Search Bar */}
+        {/* Bottom Dock: Smoked Glass Quick Finder + Slide Indicator */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-4">
           <form
             onSubmit={handleHeroSearch}
-            className="w-full lg:max-w-2xl bg-[#FAF7F2]/95 backdrop-blur-md p-2 sm:p-2.5 rounded-2xl border border-[#C59B51]/50 shadow-2xl grid grid-cols-1 sm:grid-cols-12 gap-2"
+            className="w-full lg:max-w-3xl obsidian-glass p-2.5 sm:p-3 rounded-2xl grid grid-cols-1 sm:grid-cols-12 gap-2.5"
           >
             <div className="sm:col-span-4 relative flex items-center">
-              <MapPin className="w-4 h-4 text-[#C59B51] absolute left-3 pointer-events-none z-10" />
+              <MapPin className="w-4 h-4 text-[#D4AF6A] absolute left-3.5 pointer-events-none z-10" />
               <select
                 value={heroCity}
                 onChange={(e) => setHeroCity(e.target.value)}
-                style={{ paddingLeft: '2.5rem' }}
-                className="w-full !py-2 !pr-8 rounded-xl bg-white border border-[#C59B51]/30 text-xs font-semibold text-[#58111A]"
+                style={{ paddingLeft: '2.65rem' }}
+                className="w-full !py-2.5 !pr-8 rounded-xl bg-[#0D0A08]/90 border border-[#D4AF6A]/35 text-xs font-semibold text-[#F6F1E7]"
                 aria-label="Filter by City"
               >
-                <option value="all">All Indian Cities</option>
+                <option value="all">All Indian Corridors</option>
                 <option value="Mumbai">Mumbai & Alibaug</option>
                 <option value="Delhi">Delhi NCR & Gurgaon</option>
                 <option value="Bengaluru">Bengaluru CBD</option>
@@ -184,18 +192,18 @@ export default function Hero() {
             </div>
 
             <div className="sm:col-span-4 relative flex items-center">
-              <Building2 className="w-4 h-4 text-[#C59B51] absolute left-3 pointer-events-none z-10" />
+              <Building2 className="w-4 h-4 text-[#D4AF6A] absolute left-3.5 pointer-events-none z-10" />
               <select
                 value={heroType}
                 onChange={(e) => setHeroType(e.target.value)}
-                style={{ paddingLeft: '2.5rem' }}
-                className="w-full !py-2 !pr-8 rounded-xl bg-white border border-[#C59B51]/30 text-xs font-semibold text-[#58111A]"
+                style={{ paddingLeft: '2.65rem' }}
+                className="w-full !py-2.5 !pr-8 rounded-xl bg-[#0D0A08]/90 border border-[#D4AF6A]/35 text-xs font-semibold text-[#F6F1E7]"
                 aria-label="Filter by Property Type"
               >
-                <option value="all">All Property Types</option>
+                <option value="all">All Asset Classes</option>
                 <option value="penthouse">Sky Penthouses</option>
                 <option value="villa">Private Villas</option>
-                <option value="apartment">Luxury Apartments</option>
+                <option value="apartment">Luxury Condominiums</option>
                 <option value="farmhouse">Coastal Farmhouses</option>
                 <option value="rowHouse">Row Houses</option>
                 <option value="commercial">Commercial Suites</option>
@@ -205,28 +213,28 @@ export default function Hero() {
 
             <button
               type="submit"
-              className="sm:col-span-4 py-2.5 px-4 rounded-xl bg-[#58111A] hover:bg-[#3B0910] text-[#E4C58B] text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md"
+              className="sm:col-span-4 btn-luxury-primary !py-2.5 !px-4 !text-xs !rounded-xl"
             >
               <Search className="w-3.5 h-3.5" />
-              <span>Find Properties</span>
+              <span>Find Residences</span>
             </button>
           </form>
 
-          {/* Slide Dots & Counter */}
-          <div className="flex items-center justify-between lg:flex-col lg:items-end gap-2">
-            <div className="flex items-center gap-1.5 text-xs text-[#FAF7F2]/85 bg-[#2B070D]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#C59B51]/35">
-              <span className="font-cinzel font-bold text-[#E4C58B]">0{currentSlide + 1}</span>
-              <span className="text-[#C59B51]">/</span>
-              <span>0{REAL_ESTATE_HERO_SLIDES.length}</span>
+          {/* Slide Dots + Scroll Hint */}
+          <div className="flex items-center justify-between lg:flex-col lg:items-end gap-2.5">
+            <div className="flex items-center gap-1.5 text-xs text-[#F6F1E7] bg-[#120E0B]/80 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-[#D4AF6A]/40">
+              <span className="font-cinzel font-bold text-[#F2DB9F]">0{currentSlide + 1}</span>
+              <span className="text-[#D4AF6A]">/</span>
+              <span className="text-[#B9AE9C]">0{REAL_ESTATE_HERO_SLIDES.length}</span>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2">
               {REAL_ESTATE_HERO_SLIDES.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setCurrentSlide(idx)}
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                    idx === currentSlide ? 'w-7 bg-[#E4C58B]' : 'w-2 bg-[#FAF7F2]/40 hover:bg-[#FAF7F2]/75'
+                    idx === currentSlide ? 'w-8 bg-[#F2DB9F] shadow-[0_0_10px_#D4AF6A]' : 'w-2 bg-white/30 hover:bg-white/60'
                   }`}
                   aria-label={`Slide ${idx + 1}`}
                 />
@@ -235,6 +243,15 @@ export default function Hero() {
           </div>
         </div>
       </div>
+
+      {/* Subtle Bottom Scroll Cue */}
+      <button
+        onClick={() => document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' })}
+        className="hidden lg:flex items-center gap-1.5 absolute bottom-4 left-1/2 -translate-x-1/2 text-[10px] uppercase tracking-[0.28em] text-[#F2DB9F]/75 hover:text-[#F2DB9F] z-20 cursor-pointer"
+      >
+        <span>Scroll</span>
+        <ChevronsDown className="w-3.5 h-3.5 animate-bounce" />
+      </button>
     </section>
   );
 }

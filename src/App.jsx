@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState, useCallback } from 'react';
 import { StoreProvider, useStore } from './context/StoreContext';
+import GrandDoorIntro from './components/GrandDoorIntro';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import BrandStory from './components/BrandStory';
@@ -19,16 +20,28 @@ import Toast from './components/Toast';
 
 function AppContent() {
   const { currentView, pageTransition } = useStore();
+  const [introOpen, setIntroOpen] = useState(true);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroOpen(false);
+  }, []);
+
+  const handleReplayIntro = useCallback(() => {
+    setIntroOpen(true);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-[#F8F5EE] text-[#58111A] flex flex-col font-sans selection:bg-[#C59B51] selection:text-[#2B070D]">
+    <div className="min-h-screen bg-[#090807] text-[#F6F1E7] flex flex-col font-sans selection:bg-[#D4AF6A] selection:text-[#090807] relative">
 
-      {/* Global Luxury Real Estate Navbar */}
-      <Navbar />
+      {/* Showstopping 3D Grand Architectural Bronze Double-Door Opening */}
+      <GrandDoorIntro isOpen={introOpen} onComplete={handleIntroComplete} />
 
-      {/* Dynamic View Router with Pure Silk Fade Transition */}
+      {/* Global Sovereign Dark Glass Navbar */}
+      <Navbar onReplayIntro={handleReplayIntro} />
+
+      {/* Dynamic View Router with Pure Smooth Fade Transition */}
       <main
-        className={`flex-1 transition-opacity duration-200 ease-out ${
+        className={`flex-1 transition-opacity duration-200 ease-out relative z-10 ${
           pageTransition === 'exiting'
             ? 'opacity-0 pointer-events-none'
             : 'opacity-100 pointer-events-auto'
@@ -52,8 +65,8 @@ function AppContent() {
         )}
       </main>
 
-      {/* Global Footer */}
-      <Footer />
+      {/* Global Architectural Photo Footer */}
+      <Footer onReplayIntro={handleReplayIntro} />
 
       {/* Interactive Drawers & Modals */}
       <CartDrawer />
