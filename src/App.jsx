@@ -14,31 +14,21 @@ import ContactUsPage from './components/ContactUsPage';
 import Footer from './components/Footer';
 
 function AppContent() {
-  const { currentView, pageTransition } = useStore();
+  const { currentView, isFading } = useStore();
   const [introOpen, setIntroOpen] = useState(true);
 
-  const handleIntroComplete = useCallback(() => {
-    setIntroOpen(false);
-  }, []);
-
-  const handleReplayIntro = useCallback(() => {
-    setIntroOpen(true);
-  }, []);
+  const handleIntroComplete = useCallback(() => setIntroOpen(false), []);
+  const handleReplayIntro = useCallback(() => setIntroOpen(true), []);
 
   return (
-    <div className="min-h-screen bg-[#080706] text-[#F5EFE4] flex flex-col font-sans selection:bg-[#D4AF6A] selection:text-[#080706] relative">
-      {/* 5-Stage 3D Grand Bronze Architectural Double-Door Opening */}
+    <div className="min-h-screen w-full overflow-x-hidden bg-[#F7F3EC] text-[#191613] flex flex-col font-sans">
       <GrandDoorIntro isOpen={introOpen} onComplete={handleIntroComplete} />
 
-      {/* Single Calm Translucent Navigation Bar */}
       <Navbar onReplayIntro={handleReplayIntro} />
 
-      {/* Pure Editorial Showcase Router */}
       <main
-        className={`flex-1 transition-opacity duration-200 ease-out relative z-10 ${
-          pageTransition === 'exiting'
-            ? 'opacity-0 pointer-events-none'
-            : 'opacity-100 pointer-events-auto'
+        className={`flex-1 w-full transition-opacity duration-150 ease-out ${
+          isFading ? 'opacity-0' : 'opacity-100'
         }`}
       >
         {currentView === 'property' && <PropertyDetailPage />}
@@ -57,7 +47,6 @@ function AppContent() {
         )}
       </main>
 
-      {/* Quiet Editorial Footer */}
       <Footer onReplayIntro={handleReplayIntro} />
     </div>
   );

@@ -1,75 +1,62 @@
 import React from 'react';
+import { optImg } from '../utils/image';
 
 export default function BrandStory() {
   return (
-    <section
-      id="story"
-      className="relative overflow-hidden py-24 sm:py-32 px-6 sm:px-10 border-t border-[#D4AF6A]/15 bg-[#080706]"
-    >
-      {/* Full-Bleed Courtyard Villa Photo Backdrop */}
-      <div
-        className="section-photo-layer"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=1920&q=85')"
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-r from-[#080706]/95 via-[#0B0907]/84 to-[#080706]/92 pointer-events-none z-[1]" />
-
-      <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-        {/* Clean Unblemished Dual Photography */}
-        <div className="lg:col-span-6 grid grid-cols-2 gap-5">
-          <div className="rounded-[20px] overflow-hidden aspect-[3/4] border border-[#D4AF6A]/20">
+    <section id="story" className="w-full py-16 sm:py-24 bg-[#EFE9DF] border-y border-[#E2D9C9]">
+      <div className="max-w-7xl mx-auto px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        {/* Clean Aligned Dual Photos (Zero Mobile Overlap) */}
+        <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-5">
+          <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-[#E2D9C9]">
             <img
-              src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85"
-              alt="Architectural Living Pavilion"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              src={optImg('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c', 700, 75)}
+              alt="Architectural living pavilion"
+              className="w-full h-full object-cover"
               loading="lazy"
+              decoding="async"
             />
           </div>
-          <div className="rounded-[20px] overflow-hidden aspect-[3/4] translate-y-8 border border-[#D4AF6A]/20">
+          <div className="aspect-[3/4] rounded-2xl overflow-hidden bg-[#E2D9C9]">
             <img
-              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=85"
-              alt="Modern Residence Facade"
-              className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+              src={optImg('https://images.unsplash.com/photo-1600585154340-be6161a56a0c', 700, 75)}
+              alt="Contemporary residence facade"
+              className="w-full h-full object-cover"
               loading="lazy"
+              decoding="async"
             />
           </div>
         </div>
 
-        {/* Calm Editorial Narrative */}
-        <div className="lg:col-span-6 space-y-7 text-left lg:pl-6">
-          <span className="text-[10px] uppercase tracking-[0.32em] text-[#D4AF6A] font-medium block">
-            Vyara Private Advisory
+        {/* Calm Editorial Story */}
+        <div className="lg:col-span-6 space-y-5 sm:space-y-6 text-left">
+          <span className="text-[10px] uppercase tracking-[0.26em] text-[#9A7840] font-semibold block">
+            Philosophy
           </span>
 
-          <h2 className="font-cormorant text-4xl sm:text-5xl lg:text-[3.4rem] font-light text-[#F5EFE4] leading-[1.06]">
-            Two Decades of Discretion. <br />
-            <span className="font-italiana italic text-gold-shimmer font-normal">
-              Uncompromised Provenance.
-            </span>
+          <h2 className="font-cormorant text-3xl sm:text-5xl font-normal text-[#191613] leading-[1.08]">
+            Discretion, Light &amp; <span className="italic">Lasting Provenance.</span>
           </h2>
 
-          <p className="font-sans text-[#DCD2C2] text-sm sm:text-[15px] leading-relaxed font-light max-w-lg">
-            Curated for families, architects, and collectors, Vyara Estates presents a serene, view-only index of India’s most enduring residences—paired with confidential private representation.
+          <p className="text-sm sm:text-[15px] text-[#4B433B] leading-relaxed max-w-lg">
+            Vyara Estates is a calm, view-only index of India’s most enduring private residences—paired with confidential representation when you are ready to step inside.
           </p>
 
-          <p className="font-cormorant text-xl sm:text-2xl italic text-[#F3DEA6]/90 leading-snug max-w-md pt-2 border-t border-[#D4AF6A]/20">
-            “True architecture is not measured in square feet, but in stillness, light, and permanence.”
+          <p className="font-cormorant text-xl sm:text-2xl italic text-[#191613] leading-snug pt-2 border-t border-[#D8CEBC] max-w-md">
+            “True architecture is measured not in square feet, but in stillness and permanence.”
           </p>
 
-          <div className="grid grid-cols-3 gap-6 pt-4 max-w-md">
+          <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-2 max-w-md">
             <div>
-              <span className="font-cormorant text-3xl text-gold-gradient block leading-none">₹18K Cr+</span>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#B2A591] block mt-2">Curated Value</span>
+              <span className="font-cormorant text-2xl sm:text-3xl font-medium text-[#191613] block">₹18K Cr+</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-[#6E6458]">Portfolio</span>
             </div>
             <div>
-              <span className="font-cormorant text-3xl text-gold-gradient block leading-none">36-Pt</span>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#B2A591] block mt-2">Title Audit</span>
+              <span className="font-cormorant text-2xl sm:text-3xl font-medium text-[#191613] block">36-Pt</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-[#6E6458]">Title Audit</span>
             </div>
             <div>
-              <span className="font-cormorant text-3xl text-gold-gradient block leading-none">8 Cities</span>
-              <span className="text-[10px] uppercase tracking-[0.22em] text-[#B2A591] block mt-2">Private Desks</span>
+              <span className="font-cormorant text-2xl sm:text-3xl font-medium text-[#191613] block">8 Cities</span>
+              <span className="text-[10px] uppercase tracking-[0.18em] text-[#6E6458]">India Desks</span>
             </div>
           </div>
         </div>

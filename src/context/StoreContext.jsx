@@ -1,23 +1,20 @@
-import React, { createContext, useContext, useState, useEffect, useRef, useMemo } from 'react';
+import React, { createContext, useContext, useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { SAMPLE_PROPERTIES } from '../data/properties';
 
 const StoreContext = createContext(null);
 
 export function StoreProvider({ children }) {
-  // Navigation & Page View ('home' | 'property' | 'about' | 'contact')
-  const [currentView, setCurrentView] = useState('home');
+  const [currentView, setCurrentView] = useState('home'); // 'home' | 'property' | 'about' | 'contact'
   const [activePropertyId, setActivePropertyId] = useState(null);
-  const [pageTransition, setPageTransition] = useState('entered'); // 'entered' | 'exiting'
+  const [isFading, setIsFading] = useState(false);
 
-  // Preserved Scroll Position for seamless return from residence monograph
   const savedScrollY = useRef(0);
+  const transitionTimerRef = useRef(null);
 
-  // Curated Residences & Gentle Filtering
   const [properties] = useState(SAMPLE_PROPERTIES);
   const [selectedPropertyType, setSelectedPropertyType] = useState('all');
   const [selectedCity, setSelectedCity] = useState('all');
 
-  // Calm Showcase Filter Computation
   const filteredProperties = useMemo(() => {
     const list = properties.filter((prop) => {
       if (selectedPropertyType !== 'all' && prop.propertyType !== selectedPropertyType) {
@@ -39,56 +36,52 @@ export function StoreProvider({ children }) {
     });
   }, [properties, selectedPropertyType, selectedCity]);
 
-  // URL Hash Sync
+  // Clear pending timer on unmount
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    };
+  }, []);
+
+  // Hash navigation sync
   useEffect(() => {
     const handleHash = () => {
       const hash = window.location.hash;
       if (hash.startsWith('#property-')) {
         const propId = hash.replace('#property-', '');
-        if (currentView === 'home') {
-          savedScrollY.current = window.scrollY || window.pageYOffset || 0;
-        }
         setActivePropertyId(propId);
         setCurrentView('property');
-        window.scrollTo(0, 0);
       } else if (hash === '#about') {
         setCurrentView('about');
-        window.scrollTo(0, 0);
       } else if (hash === '#contact') {
         setCurrentView('contact');
-        window.scrollTo(0, 0);
       } else if (!hash || hash === '#home') {
-        if (currentView !== 'home') {
-          setCurrentView('home');
-          setActivePropertyId(null);
-          window.scrollTo(0, savedScrollY.current || 0);
-        }
+        setCurrentView('home');
+        setActivePropertyId(null);
       }
     };
 
     handleHash();
     window.addEventListener('hashchange', handleHash);
     return () => window.removeEventListener('hashchange', handleHash);
-  }, [currentView]);
+  }, []);
 
-  // Smooth Fade Navigation
-  const navigatePage = (targetView) => {
+  const navigatePage = useCallback((targetView) => {
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+
     if (targetView === currentView) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
 
     if (currentView === 'home') {
-      savedScrollY.current = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      savedScrollY.current = window.scrollY || window.pageYOffset || 0;
     }
 
-    setPageTransition('exiting');
-
-    setTimeout(() => {
+    setIsFading(true);
+    transitionTimerRef.current = setTimeout(() => {
       setCurrentView(targetView);
-      if (targetView !== 'property') {
-        setActivePropertyId(null);
-      }
+      if (targetView !== 'property') setActivePropertyId(null);
 
       if (targetView === 'home') {
         try {
@@ -96,31 +89,29 @@ export function StoreProvider({ children }) {
         } catch {
           window.location.hash = '';
         }
-        window.scrollTo(0, savedScrollY.current || 0);
+        window.scrollTo({ top: savedScrollY.current || 0, behavior: 'auto' });
       } else {
-        const hashTarget = `#${targetView}`;
         try {
-          history.replaceState(null, '', hashTarget);
+          history.replaceState(null, '', `#${targetView}`);
         } catch {
-          window.location.hash = hashTarget;
+          window.location.hash = `#${targetView}`;
         }
-        window.scrollTo(0, 0);
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
-      requestAnimationFrame(() => {
-        setPageTransition('entered');
-      });
-    }, 200);
-  };
+      setIsFading(false);
+    }, 110);
+  }, [currentView]);
 
-  const openPropertyPage = (propertyId) => {
+  const openPropertyPage = useCallback((propertyId) => {
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+
     if (currentView === 'home') {
-      savedScrollY.current = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+      savedScrollY.current = window.scrollY || window.pageYOffset || 0;
     }
 
-    setPageTransition('exiting');
-
-    setTimeout(() => {
+    setIsFading(true);
+    transitionTimerRef.current = setTimeout(() => {
       setActivePropertyId(propertyId);
       setCurrentView('property');
       try {
@@ -128,46 +119,36 @@ export function StoreProvider({ children }) {
       } catch {
         window.location.hash = `#property-${propertyId}`;
       }
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      setIsFading(false);
+    }, 110);
+  }, [currentView]);
 
-      requestAnimationFrame(() => {
-        setPageTransition('entered');
-      });
-    }, 200);
-  };
-
-  const goBackToCatalog = () => {
+  const goBackToCatalog = useCallback(() => {
     navigatePage('home');
-  };
+  }, [navigatePage]);
 
-  // Clean Indian Rupee Formatter (Guide Valuations Only)
-  const formatPrice = (inrAmount, options = {}) => {
+  const formatPrice = useCallback((inrAmount, options = {}) => {
     const { compact = true } = options;
     if (!inrAmount || isNaN(inrAmount)) return '₹—';
-
-    if (!compact) {
-      return `₹${Math.round(inrAmount).toLocaleString('en-IN')}`;
-    }
-
+    if (!compact) return `₹${Math.round(inrAmount).toLocaleString('en-IN')}`;
     if (inrAmount >= 10000000) {
       const cr = inrAmount / 10000000;
-      const formatted = cr % 1 === 0 ? cr.toFixed(0) : parseFloat(cr.toFixed(2)).toString();
-      return `₹${formatted} Cr`;
+      return `₹${cr % 1 === 0 ? cr.toFixed(0) : parseFloat(cr.toFixed(2))} Cr`;
     }
     if (inrAmount >= 100000) {
       const lk = inrAmount / 100000;
-      const formatted = lk % 1 === 0 ? lk.toFixed(0) : parseFloat(lk.toFixed(2)).toString();
-      return `₹${formatted} L`;
+      return `₹${lk % 1 === 0 ? lk.toFixed(0) : parseFloat(lk.toFixed(2))} L`;
     }
     return `₹${Math.round(inrAmount).toLocaleString('en-IN')}`;
-  };
+  }, []);
 
   return (
     <StoreContext.Provider
       value={{
         currentView,
         activePropertyId,
-        pageTransition,
+        isFading,
         navigatePage,
         openPropertyPage,
         goBackToCatalog,
@@ -187,8 +168,6 @@ export function StoreProvider({ children }) {
 
 export function useStore() {
   const context = useContext(StoreContext);
-  if (!context) {
-    throw new Error('useStore must be used within a StoreProvider');
-  }
+  if (!context) throw new Error('useStore must be used within a StoreProvider');
   return context;
 }

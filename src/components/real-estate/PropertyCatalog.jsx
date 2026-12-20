@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useStore } from '../../context/StoreContext';
 import PropertyCard from './PropertyCard';
 
@@ -33,68 +33,68 @@ export default function PropertyCatalog() {
     setSelectedCity
   } = useStore();
 
+  const [showAll, setShowAll] = useState(false);
+
+  const visibleProperties = showAll ? filteredProperties : filteredProperties.slice(0, 6);
+  const hasMore = filteredProperties.length > 6;
   const hasFilters = selectedPropertyType !== 'all' || selectedCity !== 'all';
 
   return (
     <section
       id="properties"
-      className="relative overflow-hidden py-24 sm:py-32 border-t border-[#D4AF6A]/15 bg-[#080706]"
+      className="w-full py-16 sm:py-24 bg-[#F7F3EC]"
     >
-      {/* Full-Bleed Architectural Skyline Photo Backdrop */}
-      <div
-        className="section-photo-layer"
-        style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1920&q=85')"
-        }}
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#080706]/96 via-[#0A0807]/90 to-[#080706]/97 pointer-events-none z-[1]" />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10">
-        {/* Serene Gallery Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 text-left">
+      <div className="max-w-7xl mx-auto px-5 sm:px-10">
+        {/* Clean Heading */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 text-left">
           <div>
-            <span className="text-[10px] uppercase tracking-[0.32em] text-[#D4AF6A] font-medium block mb-3">
+            <span className="text-[10px] uppercase tracking-[0.26em] text-[#9A7840] font-semibold block mb-2">
               Private Portfolio
             </span>
-            <h2 className="font-cormorant text-4xl sm:text-6xl font-light text-[#F5EFE4] leading-tight">
-              Selected <span className="font-italiana italic text-gold-shimmer font-normal">Residences</span>
+            <h2 className="font-cormorant text-3xl sm:text-5xl font-normal text-[#191613] leading-tight">
+              Selected <span className="italic">Residences</span>
             </h2>
           </div>
 
-          <p className="text-xs sm:text-sm text-[#B2A591] font-light max-w-sm leading-relaxed">
-            View-only architectural monographs curated across India’s crown neighborhoods. Contact our desk for private dossiers.
+          <p className="text-sm text-[#6E6458] max-w-sm leading-relaxed">
+            View-only residences curated across India. Tap any home to inspect photographs and floor details.
           </p>
         </div>
 
-        {/* Calm Underline Tabs + Minimal City Selector */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 pb-6 mb-14 border-b border-[#D4AF6A]/18">
-          <div className="flex items-center gap-6 overflow-x-auto no-scrollbar pb-1">
+        {/* Mobile-Friendly Tabs + City Select */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-10 border-b border-[#E2D9C9]">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar -mx-5 px-5 sm:mx-0 sm:px-0 pb-1">
             {CATEGORY_TABS.map((tab) => {
               const active = selectedPropertyType === tab.value;
               return (
                 <button
                   key={tab.value}
-                  onClick={() => setSelectedPropertyType(tab.value)}
-                  className={`relative py-2 text-[11px] uppercase tracking-[0.22em] whitespace-nowrap transition-colors cursor-pointer ${
-                    active ? 'text-[#F3DEA6] font-medium' : 'text-[#B2A591] hover:text-[#F5EFE4]'
+                  type="button"
+                  onClick={() => {
+                    setSelectedPropertyType(tab.value);
+                    setShowAll(false);
+                  }}
+                  className={`min-h-[42px] px-4 rounded-full text-xs font-medium whitespace-nowrap transition-colors active:scale-95 cursor-pointer ${
+                    active
+                      ? 'bg-[#191613] text-[#FFFDFA]'
+                      : 'bg-[#FFFDFA] text-[#4B433B] border border-[#E2D9C9] hover:border-[#9A7840]'
                   }`}
                 >
                   {tab.label}
-                  {active && (
-                    <span className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#D4AF6A]" />
-                  )}
                 </button>
               );
             })}
           </div>
 
-          <div className="w-full sm:w-52 shrink-0">
+          <div className="w-full sm:w-48 shrink-0">
             <select
               value={selectedCity}
-              onChange={(e) => setSelectedCity(e.target.value)}
-              className="!py-2.5 !px-4 !rounded-full !text-xs !bg-[#120F0C]/75 !border-[#D4AF6A]/25"
-              aria-label="Filter by City"
+              onChange={(e) => {
+                setSelectedCity(e.target.value);
+                setShowAll(false);
+              }}
+              aria-label="Filter by city"
+              className="!rounded-full !text-xs !py-2.5"
             >
               {CITY_OPTIONS.map((city) => (
                 <option key={city.value} value={city.value}>
@@ -105,33 +105,50 @@ export default function PropertyCatalog() {
           </div>
         </div>
 
-        {/* Spacious 2-Column Editorial Gallery */}
-        {filteredProperties.length === 0 ? (
-          <div className="py-24 text-center obsidian-surface-subtle rounded-3xl px-6">
-            <h3 className="font-cormorant text-3xl font-light text-[#F5EFE4] mb-3">
-              No residences in this selection
+        {/* Spacious Responsive Grid */}
+        {visibleProperties.length === 0 ? (
+          <div className="py-20 text-center bg-[#FFFDFA] border border-[#E2D9C9] rounded-2xl px-6">
+            <h3 className="font-cormorant text-3xl text-[#191613] mb-2">
+              No residences match this filter
             </h3>
-            <p className="text-xs sm:text-sm text-[#B2A591] font-light mb-6">
-              Select another category or city corridor to continue browsing the portfolio.
+            <p className="text-sm text-[#6E6458] mb-6">
+              Try selecting another category or city corridor.
             </p>
             {hasFilters && (
               <button
+                type="button"
                 onClick={() => {
                   setSelectedPropertyType('all');
                   setSelectedCity('all');
                 }}
-                className="btn-editorial-ghost"
+                className="btn-outline-dark"
               >
                 Show All Residences
               </button>
             )}
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
-            {filteredProperties.map((property) => (
-              <PropertyCard key={property.id} property={property} />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+              {visibleProperties.map((property) => (
+                <PropertyCard key={property.id} property={property} />
+              ))}
+            </div>
+
+            {hasMore && (
+              <div className="mt-12 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowAll((prev) => !prev)}
+                  className="btn-outline-dark"
+                >
+                  {showAll
+                    ? 'Show Fewer'
+                    : `View All ${filteredProperties.length} Residences`}
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

@@ -1,46 +1,50 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vyara Estates | Private Architectural Residences</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpolygon points='30,3 55,17 55,43 30,57 5,43 5,17' fill='%23090807' stroke='%23D4AF6A' stroke-width='3'/%3E%3Cpath d='M30 14L39 30V44H21V30L30 14Z' fill='none' stroke='%23F2DB9F' stroke-width='2.5'/%3E%3C/svg%3E" />
-  <meta name="description" content="A curated architectural showcase of India's most distinguished private residences, sky penthouses, heritage villas, and coastal estates." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Vyara Estates | Private Residences</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Crect width='60' height='60' rx='12' fill='%23191613'/%3E%3Cpolygon points='30,8 50,20 50,40 30,52 10,40 10,20' fill='none' stroke='%23C9A769' stroke-width='2.5'/%3E%3Cpath d='M30 19L37 31V41H23V31L30 19Z' fill='none' stroke='%23F7F3EC' stroke-width='2'/%3E%3C/svg%3E" />
+  <meta name="description" content="A light, curated architectural showcase of India's distinguished private residences, penthouses, villas, and coastal estates." />
+
+  <!-- Preconnect for faster images & fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+
+  <!-- Lean Font Selection (Fast Mobile Load) -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            obsidian: '#080706',
-            'obsidian-soft': '#12100D',
-            ivory: '#F5EFE4',
-            'stone-muted': '#B5A894',
-            gold: '#D4AF6A',
-            'gold-light': '#F2DB9F',
-            'gold-deep': '#9A7432'
+            alabaster: '#F7F3EC',
+            linen: '#EFE9DF',
+            ivory: '#FFFDFA',
+            ink: '#191613',
+            stone: '#6E6458',
+            bronze: '#9A7840',
+            champagne: '#C9A769'
           },
           fontFamily: {
-            cinzel: ['Cinzel', 'Cinzel Decorative', 'serif'],
+            cinzel: ['Cinzel', 'serif'],
             cormorant: ['Cormorant Garamond', 'serif'],
-            italiana: ['Italiana', 'serif'],
-            copperplate: ['Copperplate', 'Copperplate Gothic Light', 'Cinzel', 'serif']
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
           }
         }
       }
-    }
+    };
   </script>
 
-  <!-- Master Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=20261220b" />
+  <!-- Lightweight Master Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=20261220c" />
 </head>
-<body class="bg-[#080706] text-[#F5EFE4] antialiased selection:bg-[#D4AF6A] selection:text-[#080706] relative">
-
+<body class="bg-[#F7F3EC] text-[#191613] antialiased selection:bg-[#C9A769]/30 selection:text-[#191613]">
   <div id="root"></div>
-
-  <script src="assets/app.react.bundle.js?v=20261220b"></script>
+  <script src="assets/app.react.bundle.js?v=20261220c"></script>
 </body>
 </html>
