@@ -1,9 +1,7 @@
 import React, { useState, useRef } from 'react';
 import { useStore } from '../context/StoreContext';
 import { REAL_ESTATE_CATEGORIES } from '../data/properties';
-import {
-  Crown, ChevronLeft, ChevronRight, ArrowRight, ArrowDown, Sparkles, MoveHorizontal
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowRight } from 'lucide-react';
 
 export default function CollectionsRunway() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -17,8 +15,7 @@ export default function CollectionsRunway() {
   const handleSelectCategory = (filterKey) => {
     setSelectedCity('all');
     setSelectedPropertyType(filterKey);
-    const elem = document.getElementById('properties');
-    if (elem) elem.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('properties')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const nextCard = () => setActiveIndex((prev) => (prev + 1) % REAL_ESTATE_CATEGORIES.length);
@@ -66,8 +63,8 @@ export default function CollectionsRunway() {
   const dragRatio = Math.max(-1, Math.min(1, dragDelta / 320));
 
   return (
-    <section id="categories" className="relative overflow-hidden border-t border-[#D4AF6A]/25 py-20 sm:py-28 bg-[#0B0908]">
-      {/* FULL-BLEED ARCHITECTURAL INTERIOR PHOTO BACKGROUND */}
+    <section id="categories" className="relative overflow-hidden border-t border-[#D4AF6A]/15 py-24 sm:py-32 bg-[#080706]">
+      {/* Full-Bleed Architectural Interior Photo Backdrop */}
       <div
         className="section-photo-layer"
         style={{
@@ -75,51 +72,36 @@ export default function CollectionsRunway() {
             "url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1920&q=85')"
         }}
       />
-      <div className="absolute inset-0 bg-gradient-to-b from-[#090807]/95 via-[#0E0B08]/78 to-[#090807]/95 pointer-events-none z-[1]" />
-      <div
-        className="absolute inset-0 pointer-events-none z-[1]"
-        style={{
-          background: 'radial-gradient(circle at 50% 52%, rgba(212,175,106,0.14) 0%, transparent 58%)'
-        }}
-      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#080706]/95 via-[#0B0907]/82 to-[#080706]/96 pointer-events-none z-[1]" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8">
-
-        {/* Section Header */}
-        <div className="w-full flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 text-left">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
+        {/* Serene Minimal Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 text-left">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#18130F]/80 backdrop-blur-md text-[#F2DB9F] border border-[#D4AF6A]/45 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.2em] mb-3">
-              <Crown className="w-3.5 h-3.5 text-[#D4AF6A]" />
-              <span>3D Curved Runway · Signature Asset Classes</span>
-            </div>
-
-            <h2 className="font-cormorant text-4xl sm:text-6xl font-normal text-[#F6F1E7] drop-shadow">
-              Explore by <span className="font-italiana italic text-gold-shimmer font-normal">Property Class</span>
+            <span className="text-[10px] uppercase tracking-[0.32em] text-[#D4AF6A] font-medium block mb-3">
+              Curated Formats
+            </span>
+            <h2 className="font-cormorant text-4xl sm:text-6xl font-light text-[#F5EFE4] leading-tight">
+              Property <span className="font-italiana italic text-gold-shimmer font-normal">Categories</span>
             </h2>
-
-            <p className="text-xs sm:text-sm text-[#D8CEC0] mt-2 max-w-xl font-light">
-              Swipe horizontally across our illuminated 3D cylindrical showcase to discover India's rarest real estate formats.
-            </p>
           </div>
 
-          <div className="flex items-center gap-3 text-xs">
-            <div className="flex items-center gap-1.5 px-4 py-1.5 rounded-full obsidian-glass-soft">
-              <span className="font-cinzel text-base font-bold text-[#F2DB9F]">0{activeIndex + 1}</span>
-              <span className="text-[#D4AF6A] font-bold">/</span>
-              <span className="text-[#B9AE9C] text-xs font-bold">05</span>
-            </div>
+          <div className="flex items-center gap-5">
+            <span className="font-cinzel text-xs tracking-[0.22em] text-[#F3DEA6]">
+              0{activeIndex + 1} <span className="text-[#B2A591]/60">/ 0{REAL_ESTATE_CATEGORIES.length}</span>
+            </span>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <button
                 onClick={prevCard}
-                className="w-10 h-10 rounded-full bg-[#17120E]/85 hover:bg-[#D4AF6A] text-[#F2DB9F] hover:text-[#090807] border border-[#D4AF6A]/45 flex items-center justify-center transition-all shadow-lg cursor-pointer"
+                className="w-10 h-10 rounded-full border border-[#D4AF6A]/35 text-[#F3DEA6] hover:bg-[#D4AF6A]/15 hover:border-[#F3DEA6] flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Previous Category"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
               <button
                 onClick={nextCard}
-                className="w-10 h-10 rounded-full bg-[#17120E]/85 hover:bg-[#D4AF6A] text-[#F2DB9F] hover:text-[#090807] border border-[#D4AF6A]/45 flex items-center justify-center transition-all shadow-lg cursor-pointer"
+                className="w-10 h-10 rounded-full border border-[#D4AF6A]/35 text-[#F3DEA6] hover:bg-[#D4AF6A]/15 hover:border-[#F3DEA6] flex items-center justify-center transition-all cursor-pointer"
                 aria-label="Next Category"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -128,28 +110,7 @@ export default function CollectionsRunway() {
           </div>
         </div>
 
-        {/* Category Selector Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none">
-          {REAL_ESTATE_CATEGORIES.map((cat, idx) => {
-            const isActive = activeIndex === idx;
-            return (
-              <button
-                key={cat.title}
-                onClick={() => setActiveIndex(idx)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 backdrop-blur-md ${
-                  isActive
-                    ? 'bg-gradient-to-r from-[#F0D69A] to-[#C89E4F] text-[#090807] shadow-[0_0_18px_rgba(212,175,106,0.45)] scale-105'
-                    : 'bg-[#171310]/75 hover:bg-[#221B15] text-[#EDE5D6] border border-[#D4AF6A]/30'
-                }`}
-              >
-                <span className={`w-1.5 h-1.5 rounded-full ${isActive ? 'bg-[#090807]' : 'bg-[#D4AF6A]'}`} />
-                <span>{cat.title}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* 3D Cylindrical Smoked-Glass Runway Stage */}
+        {/* Clean 3D Cylindrical Curved Carousel */}
         <div
           ref={containerRef}
           onTouchStart={handleTouchStart}
@@ -159,7 +120,7 @@ export default function CollectionsRunway() {
           onMouseMove={handleMouseMove}
           onMouseUp={handleMouseUp}
           onMouseLeave={handleMouseUp}
-          className="relative w-full h-[565px] sm:h-[605px] my-4 flex items-center justify-center overflow-visible cursor-grab active:cursor-grabbing select-none"
+          className="relative w-full h-[460px] sm:h-[520px] flex items-center justify-center overflow-visible cursor-grab active:cursor-grabbing select-none"
           style={{ perspective: '1350px', perspectiveOrigin: 'center center' }}
         >
           {REAL_ESTATE_CATEGORIES.map((cat, i) => {
@@ -169,11 +130,11 @@ export default function CollectionsRunway() {
             if (offset < -total / 2) offset += total;
 
             const effectiveOffset = offset + dragRatio;
-            const translateX = effectiveOffset * 72;
-            const rotateY = effectiveOffset * -26;
-            const translateZ = -Math.abs(effectiveOffset) * 95;
-            const scale = Math.max(0.66, 1 - Math.abs(effectiveOffset) * 0.14);
-            const opacity = Math.max(0, 1 - Math.abs(effectiveOffset) * 0.36);
+            const translateX = effectiveOffset * 76;
+            const rotateY = effectiveOffset * -24;
+            const translateZ = -Math.abs(effectiveOffset) * 105;
+            const scale = Math.max(0.68, 1 - Math.abs(effectiveOffset) * 0.14);
+            const opacity = Math.max(0, 1 - Math.abs(effectiveOffset) * 0.38);
             const zIndex = Math.round(25 - Math.abs(effectiveOffset) * 10);
             const isCenter = Math.abs(effectiveOffset) < 0.35;
 
@@ -183,6 +144,7 @@ export default function CollectionsRunway() {
                 onClick={() => {
                   if (offset === 1) nextCard();
                   else if (offset === -1) prevCard();
+                  else if (isCenter) handleSelectCategory(cat.filterKey);
                 }}
                 style={{
                   transform: `translate3d(calc(-50% + ${translateX}%), 0, ${translateZ}px) rotateY(${rotateY}deg) scale(${scale})`,
@@ -191,88 +153,44 @@ export default function CollectionsRunway() {
                   transformStyle: 'preserve-3d',
                   transition: isDragging
                     ? 'none'
-                    : 'transform 0.52s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.52s ease',
+                    : 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.55s ease',
                   willChange: 'transform, opacity'
                 }}
-                className={`absolute left-1/2 top-0 bottom-0 w-[85%] sm:w-[490px] max-w-[510px] h-full ${
-                  isCenter ? 'pointer-events-auto' : 'cursor-pointer'
-                }`}
+                className="absolute left-1/2 top-0 bottom-0 w-[84%] sm:w-[440px] max-w-[460px] h-full cursor-pointer group"
               >
-                <div className={`w-full h-full obsidian-card rounded-[30px] overflow-hidden flex flex-col justify-between p-4 sm:p-6 text-left relative ${
-                  isCenter ? 'border-[#F2DB9F]/60 shadow-[0_28px_80px_rgba(0,0,0,0.92),0_0_40px_rgba(212,175,106,0.2)]' : ''
-                }`}>
-                  {/* Glass Reflection Sheen */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#F2DB9F]/[0.05] to-[#FFF4D4]/[0.09] pointer-events-none rounded-[30px]" />
+                <div
+                  className={`relative w-full h-full rounded-[26px] overflow-hidden border transition-colors duration-500 ${
+                    isCenter
+                      ? 'border-[#D4AF6A]/45 shadow-[0_32px_90px_rgba(0,0,0,0.88)]'
+                      : 'border-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.7)]'
+                  }`}
+                >
+                  <img
+                    src={cat.image}
+                    alt={cat.title}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+                    loading="lazy"
+                  />
 
-                  {/* Image */}
-                  <div
-                    className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden shadow-2xl shrink-0 cursor-pointer group border border-[#D4AF6A]/25"
-                    onClick={() => isCenter && handleSelectCategory(cat.filterKey)}
-                  >
-                    <img
-                      src={cat.image}
-                      alt={cat.title}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 pointer-events-none"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#090807]/90 via-black/15 to-transparent pointer-events-none" />
+                  {/* Subtle Editorial Bottom Scrim Only — Unblemished Photo */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#080706]/92 via-[#080706]/24 to-transparent pointer-events-none" />
 
-                    <span className="absolute top-3 left-3 bg-[#090807]/85 text-[#F2DB9F] border border-[#D4AF6A]/50 text-[9px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wider backdrop-blur-md">
-                      {cat.tag}
+                  <div className="absolute inset-x-0 bottom-0 p-7 sm:p-9 text-left flex flex-col gap-2">
+                    <span className="text-[10px] uppercase tracking-[0.26em] text-[#F3DEA6]/80 font-medium">
+                      0{i + 1} &nbsp;·&nbsp; {cat.locationTag}
                     </span>
-                    <span className="absolute top-3 right-3 bg-emerald-950/85 text-emerald-200 border border-emerald-400/40 text-[9px] px-2.5 py-0.5 rounded-full font-bold uppercase tracking-wider flex items-center gap-1 backdrop-blur-md">
-                      <Sparkles className="w-2.5 h-2.5 text-emerald-300" /> RERA Verified
-                    </span>
-
-                    <div className="absolute bottom-3 left-3 right-3">
-                      <span className="text-[10px] tracking-widest uppercase font-bold text-[#F2DB9F] block">
-                        {cat.locationTag}
+                    <h3 className="font-cormorant text-3xl sm:text-4xl font-light text-[#F5EFE4] leading-tight">
+                      {cat.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#DCD2C2]/85 font-light line-clamp-1">
+                      {cat.subtitle}
+                    </p>
+                    <div className="pt-2">
+                      <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.24em] text-[#F3DEA6] border-b border-[#D4AF6A]/40 pb-1 group-hover:border-[#F3DEA6] transition-colors">
+                        <span>Explore</span>
+                        <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
                       </span>
-                      <p className="text-[11px] text-[#EDE5D6]/90 italic font-light">Flagship Residential Mandates</p>
                     </div>
-                  </div>
-
-                  {/* Card Details */}
-                  <div className="py-3 flex-1 flex flex-col justify-between relative z-10">
-                    <div>
-                      <span className="text-[10px] uppercase tracking-[0.22em] font-bold text-[#D4AF6A] block mb-1">
-                        Portfolio 0{i + 1} of 05
-                      </span>
-                      <h3 className="font-cormorant text-3xl font-bold text-[#F6F1E7] leading-tight">
-                        {cat.title}
-                      </h3>
-                      <span className="font-italiana italic text-[#F2DB9F] text-sm block mt-0.5">
-                        {cat.subtitle}
-                      </span>
-                      <p className="text-xs text-[#D8CEC0] mt-2 line-clamp-2 leading-relaxed font-light">
-                        {cat.desc}
-                      </p>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-3 py-3 my-2 border-y border-[#D4AF6A]/20 text-[11px]">
-                      <div>
-                        <span className="text-[9px] text-[#B9AE9C] uppercase tracking-wider block font-semibold">
-                          {cat.metric1Label}
-                        </span>
-                        <span className="font-bold text-[#F6F1E7]">{cat.metric1Val}</span>
-                      </div>
-                      <div>
-                        <span className="text-[9px] text-[#B9AE9C] uppercase tracking-wider block font-semibold">
-                          {cat.metric2Label}
-                        </span>
-                        <span className="font-bold text-[#F2DB9F] font-cormorant text-lg">{cat.metric2Val}</span>
-                      </div>
-                    </div>
-
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleSelectCategory(cat.filterKey);
-                      }}
-                      className="btn-luxury-primary w-full !py-2.5 !text-xs shadow-lg"
-                    >
-                      <span>Explore {cat.title}</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
-                    </button>
                   </div>
                 </div>
               </div>
@@ -280,26 +198,10 @@ export default function CollectionsRunway() {
           })}
         </div>
 
-        <div className="flex items-center justify-center gap-2 text-xs text-[#D8CEC0] mt-2 mb-6">
-          <MoveHorizontal className="w-4 h-4 text-[#D4AF6A] animate-pulse" />
-          <span className="text-[11px] tracking-wide">Swipe sideways or tap flanking monoliths to rotate portfolio</span>
-        </div>
-
-        <div className="w-full mt-4 flex items-center justify-between gap-6">
-          <div className="flex-1 bg-white/10 h-1.5 rounded-full overflow-hidden border border-[#D4AF6A]/20">
-            <div
-              className="bg-gradient-to-r from-[#9A7432] via-[#F2DB9F] to-[#D4AF6A] h-full rounded-full transition-all duration-300 shadow-[0_0_12px_#D4AF6A]"
-              style={{ width: `${((activeIndex + 1) / 5) * 100}%` }}
-            />
-          </div>
-          <button
-            onClick={() => handleSelectCategory('all')}
-            className="btn-luxury-outline !py-2 !px-5 !text-[11px] shrink-0"
-          >
-            <span>View All Mandates</span>
-            <ArrowDown className="w-3.5 h-3.5 text-[#D4AF6A]" />
-          </button>
-        </div>
+        {/* Whisper Swipe Cue */}
+        <p className="text-center text-[10px] uppercase tracking-[0.28em] text-[#B2A591]/75 mt-10">
+          Swipe or tap to rotate
+        </p>
       </div>
     </section>
   );

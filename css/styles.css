@@ -1,36 +1,21 @@
 /* ==========================================================================
-   VYARA ESTATES — SOVEREIGN LUXURY REAL ESTATE DESIGN SYSTEM
-   Aesthetic: Obsidian Noir, Smoked Bronze, Brushed 24K Champagne Gold
-   & Frosted Architectural Glass over Full-Bleed Real Estate Photography
+   VYARA ESTATES — QUIET LUXURY ARCHITECTURAL SHOWCASE
+   Obsidian Noir · Smoked Bronze · Brushed Champagne Gold · Atmospheric Glass
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;600;700&family=Cinzel:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;600;700&family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
 
 :root {
-  --bg-obsidian: #090807;
-  --bg-charcoal: #120F0C;
-  --bg-bronze: #1A1410;
-  --bg-glass: rgba(16, 13, 10, 0.72);
-  --bg-glass-deep: rgba(11, 9, 7, 0.86);
-
-  --ivory: #F6F1E7;
-  --ivory-soft: #DFD6C7;
-  --stone-muted: #B6AA97;
-
+  --bg-obsidian: #080706;
+  --bg-surface: #110E0B;
+  --ivory: #F5EFE4;
+  --ivory-soft: #DCD2C2;
+  --stone-muted: #B2A591;
   --gold-primary: #D4AF6A;
-  --gold-light: #F2DB9F;
-  --gold-pale: #FAF0D2;
-  --gold-dark: #9A7432;
-  --gold-glow: rgba(212, 175, 106, 0.28);
-  --gold-hairline: rgba(212, 175, 106, 0.26);
-
-  --radius-pill: 9999px;
-  --radius-card: 20px;
-  --radius-card-lg: 28px;
-  --radius-modal: 28px;
+  --gold-light: #F3DEA6;
+  --gold-deep: #967030;
 }
 
-/* Universal Base */
 * {
   margin: 0;
   padding: 0;
@@ -43,13 +28,10 @@ html {
   background-color: var(--bg-obsidian);
   color: var(--ivory);
   scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
-  height: 100%;
   color-scheme: dark;
 }
 
 body {
-  position: relative;
   background-color: var(--bg-obsidian);
   color: var(--ivory);
   min-height: 100%;
@@ -57,23 +39,18 @@ body {
   -webkit-overflow-scrolling: touch;
 }
 
-/* Custom Minimalist Gold Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #0D0B09;
+  background: #0B0907;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #D4AF6A, #8C6828);
-  border-radius: var(--radius-pill);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #F2DB9F;
+  background: linear-gradient(180deg, #D4AF6A, #7E5E24);
+  border-radius: 9999px;
 }
 
 .no-scrollbar::-webkit-scrollbar,
@@ -87,7 +64,6 @@ body {
   scrollbar-width: none;
 }
 
-/* Typography Utility Classes */
 @font-face {
   font-family: 'Copperplate';
   src: url('../assets/Copperplate.ttf') format('truetype');
@@ -96,53 +72,27 @@ body {
   font-display: swap;
 }
 
-.font-copperplate {
-  font-family: 'Copperplate', 'Copperplate Gothic Light', 'Cinzel', serif;
-}
+.font-copperplate { font-family: 'Copperplate', 'Cinzel', serif; }
+.font-cinzel { font-family: 'Cinzel', 'Cinzel Decorative', serif; }
+.font-cormorant { font-family: 'Cormorant Garamond', serif; }
+.font-italiana { font-family: 'Italiana', serif; }
+.font-sans { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-.font-cinzel {
-  font-family: 'Cinzel', 'Cinzel Decorative', serif;
-}
-
-.font-cormorant {
-  font-family: 'Cormorant Garamond', serif;
-}
-
-.font-serif {
-  font-family: 'Playfair Display', serif;
-}
-
-.font-italiana {
-  font-family: 'Italiana', serif;
-}
-
-.font-sans {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
-/* Luminous Metallic Champagne Gold Gradient Text */
+/* Luminous Champagne Gold Typography */
 .text-gold-gradient {
-  background: linear-gradient(135deg, #FFF1C9 0%, #DFB972 42%, #B5873B 78%, #F2DB9F 100%);
+  background: linear-gradient(135deg, #FFF3D1 0%, #DFB972 45%, #B4873B 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Animated Foil Shimmer Text (Used on Grand Intro & Brand Marks) */
 .text-gold-shimmer {
-  background: linear-gradient(
-    110deg,
-    #B6893B 0%,
-    #F2DB9F 30%,
-    #FFF7DE 48%,
-    #D4AF6A 64%,
-    #9C722B 100%
-  );
+  background: linear-gradient(110deg, #A97D33 0%, #F3DEA6 32%, #FFF9E6 50%, #D4AF6A 68%, #9A712C 100%);
   background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  animation: foilShimmer 4.2s linear infinite;
+  animation: foilShimmer 4.8s linear infinite;
 }
 
 @keyframes foilShimmer {
@@ -150,88 +100,55 @@ body {
   100% { background-position: -200% center; }
 }
 
-/* Slow Cinematic Ken Burns Drift on Architectural Backgrounds */
+/* Slow Architectural Ken Burns Motion */
 @keyframes kenBurnsSlow {
   0% { transform: scale(1.0) translate3d(0, 0, 0); }
-  50% { transform: scale(1.08) translate3d(-1.2%, -0.8%, 0); }
+  50% { transform: scale(1.07) translate3d(-0.9%, -0.6%, 0); }
   100% { transform: scale(1.0) translate3d(0, 0, 0); }
 }
 
 .animate-ken-burns {
-  animation: kenBurnsSlow 22s ease-in-out infinite;
+  animation: kenBurnsSlow 24s ease-in-out infinite;
   will-change: transform;
 }
 
-/* Floating Ambient Gold Dust Motes */
+/* Grand Opening Crest SVG Line Draw */
+@keyframes drawStroke {
+  from { stroke-dashoffset: 420; opacity: 0.2; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+.svg-draw-line {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: drawStroke 1.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Floating Golden Dust Motes */
 @keyframes ambientFloat {
-  0%, 100% { transform: translateY(0px) translateX(0px); opacity: 0.25; }
-  50% { transform: translateY(-28px) translateX(12px); opacity: 0.9; }
+  0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.15; }
+  50% { transform: translate3d(10px, -32px, 0); opacity: 0.85; }
 }
 
 .gold-mote {
   position: absolute;
   border-radius: 9999px;
-  background: radial-gradient(circle, #FFF3CC 0%, #D4AF6A 55%, transparent 100%);
-  box-shadow: 0 0 12px rgba(242, 219, 159, 0.75);
+  background: radial-gradient(circle, #FFF5D8 0%, #D4AF6A 55%, transparent 100%);
+  box-shadow: 0 0 14px rgba(243, 222, 166, 0.65);
   pointer-events: none;
-  animation: ambientFloat 6s ease-in-out infinite;
+  animation: ambientFloat 6.5s ease-in-out infinite;
 }
 
-/* Smooth Door Seam Light Beam */
-@keyframes lightShaftPulse {
-  0%, 100% { opacity: 0.65; transform: scaleX(1); }
-  50% { opacity: 1; transform: scaleX(1.35); }
-}
-
-/* Subtle Architectural Entrance */
-@keyframes fadeInUpSoft {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 22px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+@keyframes fadeInUpCalm {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 
 .animate-fade-up {
-  animation: fadeInUpSoft 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fadeInUpCalm 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-/* ==========================================================================
-   OBSIDIAN FROSTED GLASS & REAL ESTATE PHOTOGRAPHY BACKDROPS
-   ========================================================================== */
-.obsidian-glass {
-  background: linear-gradient(155deg, rgba(24, 19, 15, 0.76) 0%, rgba(12, 10, 8, 0.84) 100%);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border: 1px solid rgba(212, 175, 106, 0.24);
-  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 240, 200, 0.08);
-}
-
-.obsidian-glass-soft {
-  background: rgba(19, 15, 12, 0.62);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(212, 175, 106, 0.2);
-}
-
-.obsidian-card {
-  background: linear-gradient(160deg, rgba(26, 21, 16, 0.82) 0%, rgba(13, 11, 9, 0.90) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(212, 175, 106, 0.22);
-  box-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.75);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-.obsidian-card:hover {
-  border-color: rgba(242, 219, 159, 0.65);
-  box-shadow: 0 26px 60px -14px rgba(0, 0, 0, 0.88), 0 0 28px rgba(212, 175, 106, 0.16);
-}
-
-/* Full-Bleed Architectural Photo Section Layer */
+/* Full-Bleed Architectural Photo Layer */
 .section-photo-layer {
   position: absolute;
   inset: 0;
@@ -249,157 +166,105 @@ body {
   }
 }
 
-/* Subtle Gold Architectural Grid Texture */
-.arch-grid-overlay {
-  background-image:
-    linear-gradient(to right, rgba(212, 175, 106, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(212, 175, 106, 0.05) 1px, transparent 1px);
-  background-size: 64px 64px;
+/* Quiet Translucent Surfaces (Lighter, Cleaner, Less Congested) */
+.obsidian-glass {
+  background: linear-gradient(155deg, rgba(19, 15, 12, 0.68) 0%, rgba(10, 8, 7, 0.78) 100%);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(212, 175, 106, 0.18);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.72);
 }
 
-/* Hairline Rule with Diamond Accent */
-.gold-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(212, 175, 106, 0.65) 50%, transparent 100%);
+.obsidian-surface-subtle {
+  background: rgba(14, 11, 9, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 106, 0.16);
 }
 
-/* ==========================================================================
-   BUTTONS — SOVEREIGN CHAMPAGNE GOLD & OBSIDIAN GLASS
-   ========================================================================== */
-.btn-luxury-primary {
+/* Understated Luxury Buttons */
+.btn-editorial-gold {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
   padding: 0.85rem 2.1rem;
-  background: linear-gradient(135deg, #F0D69A 0%, #D4AF6A 48%, #9E7630 100%);
-  color: #120E0B;
-  border-radius: var(--radius-pill);
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, #F3DEA6 0%, #D4AF6A 52%, #A67E35 100%);
+  color: #0B0907;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  border: 1px solid rgba(255, 245, 214, 0.45);
+  box-shadow: 0 12px 30px -10px rgba(212, 175, 106, 0.45);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid rgba(255, 241, 201, 0.55);
-  box-shadow: 0 10px 28px -6px rgba(212, 175, 106, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
   cursor: pointer;
-  text-decoration: none;
 }
 
-.btn-luxury-primary:hover {
+.btn-editorial-gold:hover {
   transform: translateY(-2px);
-  filter: brightness(1.08);
-  box-shadow: 0 18px 38px -6px rgba(212, 175, 106, 0.55), 0 0 22px rgba(242, 219, 159, 0.32);
+  filter: brightness(1.07);
 }
 
-.btn-luxury-primary:active {
-  transform: translateY(0) scale(0.98);
-}
-
-.btn-luxury-gold {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.85rem 2.1rem;
-  background: linear-gradient(135deg, #F0D69A 0%, #D4AF6A 50%, #9E7630 100%);
-  color: #0E0B08;
-  border-radius: var(--radius-pill);
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  transition: all 0.35s ease;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.btn-luxury-outline {
+.btn-editorial-ghost {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
   padding: 0.82rem 2rem;
-  background: rgba(20, 16, 12, 0.55);
+  background: rgba(14, 11, 9, 0.4);
   backdrop-filter: blur(12px);
-  color: #F2DB9F;
-  border-radius: var(--radius-pill);
-  font-weight: 600;
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
+  color: #F3DEA6;
+  border-radius: 9999px;
+  font-weight: 500;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
-  transition: all 0.35s ease;
   border: 1px solid rgba(212, 175, 106, 0.45);
+  transition: all 0.35s ease;
   cursor: pointer;
-  text-decoration: none;
 }
 
-.btn-luxury-outline:hover {
-  border-color: #F2DB9F;
-  background: rgba(212, 175, 106, 0.16);
+.btn-editorial-ghost:hover {
+  background: rgba(212, 175, 106, 0.14);
+  border-color: #F3DEA6;
   color: #FFFFFF;
-  transform: translateY(-2px);
 }
 
-/* ==========================================================================
-   LUXURY DARK INPUTS, SELECTS, TEXTAREAS & RANGE SLIDERS
-   ========================================================================== */
-input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
+/* Clean Dark Inputs for Contact / Viewing Enquiry Form */
+input:not([type="radio"]):not([type="checkbox"]),
 select,
 textarea {
   display: block;
   width: 100%;
-  border-radius: 14px;
-  background: rgba(14, 11, 9, 0.82);
-  border: 1px solid rgba(212, 175, 106, 0.32);
-  color: #F6F1E7;
+  border-radius: 12px;
+  background: rgba(12, 10, 8, 0.72);
+  border: 1px solid rgba(212, 175, 106, 0.25);
+  color: #F5EFE4;
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 0.88rem;
-  font-weight: 500;
-  line-height: 1.5;
-  padding: 0.75rem 1.05rem;
+  font-size: 0.86rem;
+  padding: 0.82rem 1.05rem;
   outline: none;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.25s ease, background 0.25s ease;
   -webkit-appearance: none;
   appearance: none;
 }
 
-input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):hover,
-select:hover,
-textarea:hover {
-  border-color: rgba(242, 219, 159, 0.62);
-}
-
-input:not([type="radio"]):not([type="checkbox"]):not([type="range"]):focus,
+input:not([type="radio"]):not([type="checkbox"]):focus,
 select:focus,
 textarea:focus {
-  border-color: #F2DB9F;
-  background: rgba(20, 16, 12, 0.96);
-  box-shadow: 0 0 0 3px rgba(212, 175, 106, 0.22), 0 8px 24px -6px rgba(0, 0, 0, 0.6);
-  outline: none;
-}
-
-/* Universal Left-Icon Clearance Guarantee (Zero Overlap Ever!) */
-.input-with-icon,
-input.input-with-icon,
-.relative > input[class*="pl-10"],
-.relative > input[class*="pl-11"],
-.relative > input[class*="pl-12"],
-.relative > input[class*="pl-14"],
-.relative > input[class*="pl-16"] {
-  padding-left: 3.25rem !important;
+  border-color: #F3DEA6;
+  background: rgba(18, 14, 11, 0.92);
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: rgba(196, 184, 165, 0.62) !important;
-  font-weight: 400 !important;
-  opacity: 1 !important;
+  color: rgba(181, 168, 148, 0.55);
 }
 
 select {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23D4AF6A' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23D4AF6A' stroke-width='1.8'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.95rem center;
   background-size: 0.95rem;
@@ -408,52 +273,15 @@ select {
 }
 
 select option {
-  background-color: #14110E;
-  color: #F6F1E7;
+  background-color: #120F0C;
+  color: #F5EFE4;
 }
 
-/* Custom Range Sliders (Mortgage EMI Estimator) */
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 5px;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, rgba(212, 175, 106, 0.45), rgba(212, 175, 106, 0.2));
-  outline: none;
-  border: none;
-  cursor: pointer;
-}
-
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #FFF1C9, #D4AF6A);
-  border: 2px solid #090807;
-  box-shadow: 0 0 12px rgba(212, 175, 106, 0.7);
-  cursor: pointer;
-}
-
-input[type="range"]::-moz-range-thumb {
-  width: 18px;
-  height: 18px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #FFF1C9, #D4AF6A);
-  border: 2px solid #090807;
-  box-shadow: 0 0 12px rgba(212, 175, 106, 0.7);
-  cursor: pointer;
-}
-
-/* Date Picker Icon Tint for Dark Theme */
 input[type="date"]::-webkit-calendar-picker-indicator {
   filter: invert(0.84) sepia(0.45) saturate(1.8) hue-rotate(8deg);
   cursor: pointer;
 }
 
-/* Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   * {
     animation-duration: 0.01ms !important;
