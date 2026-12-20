@@ -3,7 +3,7 @@ import { optImg } from '../utils/image';
 
 export default function BrandStory() {
   return (
-    <section id="story" className="w-full py-16 sm:py-24 bg-[#EFE9DF] border-y border-[#E2D9C9]">
+    <section id="story" className="w-full py-16 sm:py-24 bg-[#EFE9DF] border-y border-[#E2D9C9] scroll-mt-20">
       <div className="max-w-7xl mx-auto px-5 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
         {/* Clean Aligned Dual Photos (Zero Mobile Overlap) */}
         <div className="lg:col-span-6 grid grid-cols-2 gap-3 sm:gap-5">

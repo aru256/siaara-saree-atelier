@@ -23,7 +23,7 @@ export default function CollectionsRunway() {
   return (
     <section
       id="categories"
-      className="w-full py-16 sm:py-24 bg-[#EFE9DF] border-b border-[#E2D9C9]"
+      className="w-full py-16 sm:py-24 bg-[#EFE9DF] border-b border-[#E2D9C9] scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-10">
         {/* Clean Header */}

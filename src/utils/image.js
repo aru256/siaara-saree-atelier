@@ -19,3 +19,4 @@ export function optImg(url, width = 900, quality = 76) {
     return url;
   }
 }
+

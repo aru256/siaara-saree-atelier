@@ -15,7 +15,7 @@ export default function AboutUsPage() {
   };
 
   return (
-    <div className="w-full bg-[#F7F3EC] text-[#191613] py-10 sm:py-16">
+    <div className="w-full bg-[#F7F3EC] text-[#191613] pt-24 sm:pt-28 pb-16">
       <div className="max-w-6xl mx-auto px-5 sm:px-10 text-left">
         <button
           type="button"

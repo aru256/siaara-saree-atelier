@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative w-full h-[76svh] min-h-[460px] sm:h-[82svh] max-h-[780px] overflow-hidden bg-[#1D1915]"
+      className="relative w-full h-[88svh] min-h-[540px] sm:h-[92svh] max-h-[880px] overflow-hidden bg-[#1D1915]"
     >
       {/* Only Render the Active Optimized Hero Image (Huge Mobile Weight Savings) */}
       <img
@@ -38,8 +38,9 @@ export default function Hero() {
         decoding="async"
       />
 
-      {/* Clean Legible Scrim */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#161310]/85 via-[#161310]/30 to-[#161310]/15 pointer-events-none" />
+      {/* Top Gradient for Floating Merged Navbar + Bottom Scrim for Headline */}
+      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#14100C]/68 via-[#14100C]/26 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[#14100C]/85 via-[#14100C]/26 to-transparent pointer-events-none" />
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto h-full px-5 sm:px-10 pb-8 sm:pb-14 pt-12 flex flex-col justify-end">

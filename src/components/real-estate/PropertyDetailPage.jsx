@@ -45,7 +45,7 @@ export default function PropertyDetailPage() {
   );
 
   return (
-    <div className="w-full bg-[#F7F3EC] text-[#191613] py-8 sm:py-14">
+    <div className="w-full bg-[#F7F3EC] text-[#191613] pt-24 sm:pt-28 pb-14">
       <div className="max-w-6xl mx-auto px-5 sm:px-10 text-left">
         {/* Back Control */}
         <button

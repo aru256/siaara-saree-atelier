@@ -42,7 +42,7 @@ export default function PropertyCatalog() {
   return (
     <section
       id="properties"
-      className="w-full py-16 sm:py-24 bg-[#F7F3EC]"
+      className="w-full py-16 sm:py-24 bg-[#F7F3EC] scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-10">
         {/* Clean Heading */}
