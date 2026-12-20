@@ -3,26 +3,20 @@ import { useStore } from '../context/StoreContext';
 import { ArrowUp, Play } from 'lucide-react';
 
 export default function Footer({ onReplayIntro }) {
-  const { navigatePage, setSelectedPropertyType, setSelectedCity, currentView } = useStore();
+  const { navigatePage, setSelectedPropertyType, setSelectedCity } = useStore();
 
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   const handleFilter = (typeKey) => {
     setSelectedPropertyType(typeKey);
     setSelectedCity('all');
-    const go = () => document.getElementById('properties')?.scrollIntoView({ behavior: 'smooth' });
-    if (currentView !== 'home') {
-      navigatePage('home');
-      setTimeout(go, 180);
-    } else {
-      go();
-    }
+    navigatePage('home', 'properties');
   };
 
   return (
     <footer className="w-full bg-[#191613] text-[#F7F3EC] pt-14 pb-10 text-left">
       <div className="max-w-7xl mx-auto px-5 sm:px-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/12">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
           <div className="md:col-span-5 space-y-4">
             <button
               type="button"

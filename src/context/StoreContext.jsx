@@ -36,7 +36,6 @@ export function StoreProvider({ children }) {
     });
   }, [properties, selectedPropertyType, selectedCity]);
 
-  // Clear pending timer on unmount
   useEffect(() => {
     return () => {
       if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
@@ -48,8 +47,7 @@ export function StoreProvider({ children }) {
     const handleHash = () => {
       const hash = window.location.hash;
       if (hash.startsWith('#property-')) {
-        const propId = hash.replace('#property-', '');
-        setActivePropertyId(propId);
+        setActivePropertyId(hash.replace('#property-', ''));
         setCurrentView('property');
       } else if (hash === '#about') {
         setCurrentView('about');
@@ -66,11 +64,17 @@ export function StoreProvider({ children }) {
     return () => window.removeEventListener('hashchange', handleHash);
   }, []);
 
-  const navigatePage = useCallback((targetView) => {
+  const navigatePage = useCallback((targetView, scrollTargetId = null) => {
     if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
 
+    // Same-page navigation: scroll cleanly to target section or top
     if (targetView === currentView) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (scrollTargetId) {
+        const el = document.getElementById(scrollTargetId);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
       return;
     }
 
@@ -89,7 +93,18 @@ export function StoreProvider({ children }) {
         } catch {
           window.location.hash = '';
         }
-        window.scrollTo({ top: savedScrollY.current || 0, behavior: 'auto' });
+
+        if (scrollTargetId) {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              const el = document.getElementById(scrollTargetId);
+              if (el) el.scrollIntoView({ behavior: 'auto', block: 'start' });
+              else window.scrollTo({ top: 0, behavior: 'auto' });
+            });
+          });
+        } else {
+          window.scrollTo({ top: savedScrollY.current || 0, behavior: 'auto' });
+        }
       } else {
         try {
           history.replaceState(null, '', `#${targetView}`);

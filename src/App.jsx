@@ -16,13 +16,17 @@ import Footer from './components/Footer';
 function AppContent() {
   const { currentView, isFading } = useStore();
   const [introOpen, setIntroOpen] = useState(true);
+  const [introKey, setIntroKey] = useState(0);
 
   const handleIntroComplete = useCallback(() => setIntroOpen(false), []);
-  const handleReplayIntro = useCallback(() => setIntroOpen(true), []);
+  const handleReplayIntro = useCallback(() => {
+    setIntroKey((k) => k + 1);
+    setIntroOpen(true);
+  }, []);
 
   return (
     <div className="min-h-screen w-full overflow-x-hidden bg-[#F7F3EC] text-[#191613] flex flex-col font-sans">
-      <GrandDoorIntro isOpen={introOpen} onComplete={handleIntroComplete} />
+      <GrandDoorIntro key={introKey} isOpen={introOpen} onComplete={handleIntroComplete} />
 
       <Navbar onReplayIntro={handleReplayIntro} />
 

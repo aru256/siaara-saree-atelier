@@ -8,10 +8,7 @@ export default function AboutUsPage() {
   const handleExplore = () => {
     setSelectedPropertyType('all');
     setSelectedCity('all');
-    navigatePage('home');
-    setTimeout(() => {
-      document.getElementById('properties')?.scrollIntoView({ behavior: 'smooth' });
-    }, 180);
+    navigatePage('home', 'properties');
   };
 
   return (
